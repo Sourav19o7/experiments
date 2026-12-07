@@ -1,0 +1,20 @@
+{
+  "title": "Whisper",
+  "repo": "openai/whisper",
+  "clone": "whisper",
+  "category": "cli",
+  "summary": "Turns speech in an audio or video file into text and subtitles, entirely on this Mac.",
+  "status": "works",
+  "status_note": "Verified with the base model on CPU: speech made with macOS say was transcribed word for word, and txt, srt, vtt, tsv and json were written to out/. Languages other than English and the larger models were not tried.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "demo", "label": "Speak and transcribe", "kind": "task", "cmd": "./demo.sh",
+     "description": "Speaks the text with macOS say, then transcribes it with Whisper.", "timeout": 600,
+     "input": {"label": "Text to speak", "default": "This is a local speech to text test. The quick brown fox jumps over the lazy dog."}},
+    {"id": "transcribe", "label": "Transcribe a file", "kind": "task", "cmd": "./transcribe.sh",
+     "description": "Writes transcript and subtitle files for any audio or video file to out/.", "timeout": 1800,
+     "input": {"label": "Audio or video file path", "default": "out/sample.wav"}}
+  ]
+}

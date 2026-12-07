@@ -1,0 +1,17 @@
+{
+  "title": "Higgsfield skills",
+  "repo": "higgsfield-ai/skills",
+  "clone": "skills",
+  "category": "skill",
+  "summary": "Nine Claude skills that drive Higgsfield's cloud to generate images and video and to score a clip's virality.",
+  "status": "partial",
+  "status_note": "Generation and virality prediction need your own Higgsfield account and credits; the vendor's pricing page lists no monthly credits on the free plan, so none of that was run and no key is listed. The local video assembly script and the CLI (help, version) work; 5 of 6 offline test files pass. The Claude action uses your own Claude login and was not launched.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "assemble", "label": "Assemble a demo video locally", "kind": "task", "cmd": "./assemble.sh", "description": "Test-pattern clips plus macOS narration through the skill's assembly script. Output: out/demo/final.mp4.", "timeout": 300, "input": {"label": "First narration line", "default": "This video was put together entirely on your Mac, with the assembly script that ships in the skill pack."}},
+    {"id": "tests", "label": "Run the offline script tests", "kind": "task", "cmd": "./tests.sh", "description": "Upstream's local assembly, caption and timeline tests.", "timeout": 600},
+    {"id": "claude", "label": "Open Claude with the skills", "kind": "terminal", "cmd": "./claude.sh"}
+  ]
+}

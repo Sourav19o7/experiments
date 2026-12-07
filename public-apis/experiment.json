@@ -1,0 +1,16 @@
+{
+  "title": "Public APIs",
+  "repo": "public-apis/public-apis",
+  "clone": "public-apis",
+  "category": "catalogue",
+  "summary": "A community list of free APIs you can search, with a few no-key ones called live.",
+  "status": "works",
+  "status_note": "Verified: keyword and category search over the cloned README, and live calls to Open-Meteo, Frankfurter, Nager.Date and Open Library with fixed, non-personal queries. The list's no-key and free claims are not verified per API and some entries are stale.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "search", "label": "Search the catalogue", "kind": "task", "cmd": "./search.sh", "timeout": 60, "description": "Matches name, description or category; no-key APIs listed first. Empty lists categories.", "input": {"label": "Keyword or category", "default": "Weather"}},
+    {"id": "demo", "label": "Call four no-key APIs", "kind": "task", "cmd": "./demo.sh", "timeout": 90, "description": "London weather, USD rates, UK holidays, a book lookup."}
+  ]
+}

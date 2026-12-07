@@ -1,0 +1,17 @@
+{
+  "title": "AutoCAD MCP",
+  "repo": "puran-water/autocad-mcp",
+  "clone": "autocad-mcp",
+  "category": "mcp",
+  "summary": "MCP server that draws in AutoCAD LT, or writes DXF files headlessly without AutoCAD.",
+  "status": "partial",
+  "status_note": "Headless ezdxf backend works: an MCP client listed 8 tools and drew a DXF plus a PNG preview. The AutoCAD LT backend is blocked (Windows and AutoCAD LT 2024 or newer). The Claude action uses your own Claude login and was not launched.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "draw", "label": "Draw a room to DXF", "kind": "task", "cmd": "./draw.sh", "description": "Draws walls, door, table and dimensions over MCP. Output: out/room.dxf and out/room.png.", "timeout": 120, "input": {"label": "Width and height", "default": "60 40"}},
+    {"id": "tools", "label": "List tools and backend status", "kind": "task", "cmd": "./tools.sh", "description": "Starts the server over stdio and reports what the backend can do.", "timeout": 120},
+    {"id": "claude", "label": "Open Claude with this server", "kind": "terminal", "cmd": "./claude.sh"}
+  ]
+}

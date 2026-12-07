@@ -1,0 +1,29 @@
+services:
+  frontend:
+    restart: "no"
+  backend:
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:8751:8000"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    build:
+      args:
+        EDGE_LISTEN_MODEL: ""
+  worker:
+    restart: "no"
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    build:
+      args:
+        EDGE_LISTEN_MODEL: ""
+    volumes:
+      - whisper_cache:/root/.cache/whisper
+  redis:
+    restart: "no"
+    ports: !reset []
+  postgres:
+    restart: "no"
+
+volumes:
+  whisper_cache:

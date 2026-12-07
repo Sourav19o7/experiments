@@ -1,0 +1,19 @@
+{
+  "title": "SupoClip",
+  "repo": "FujiwaraChoki/supoclip",
+  "clone": "supoclip",
+  "category": "app",
+  "summary": "Cuts a long video into captioned vertical shorts, picking the moments with an LLM.",
+  "status": "partial",
+  "status_note": "PENDING",
+  "checked": "2026-12-08",
+  "keys": [
+    {"env": "GOOGLE_API_KEY", "label": "Google AI Studio", "signup_url": "https://aistudio.google.com/apikey", "cost": "free tier; no-card unverified; free-tier content is used to improve Google products", "required": false, "unlocks": "Gemini for clip selection: also set LLM=google-gla:<model> in supoclip/.env"}
+  ],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "demo", "label": "Make shorts from a video", "kind": "task", "cmd": "./demo.sh", "timeout": 1800, "description": "Local Whisper and Ollama; clips land in out/clips. Empty input uses a generated sample.", "input": {"label": "Video file path (optional)", "default": ""}},
+    {"id": "start", "label": "Start web app", "kind": "service", "cmd": "./start.sh", "stop_cmd": "./stop.sh", "url": "http://localhost:8750", "description": "UI on :8750, API on :8751. Create a local account on first visit."},
+    {"id": "install", "label": "Build images (about 1.5 GB download)", "kind": "task", "cmd": "./install.sh", "timeout": 3600, "description": "Builds backend, worker and web images with Docker."}
+  ]
+}

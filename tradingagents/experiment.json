@@ -1,0 +1,42 @@
+{
+  "title": "TradingAgents",
+  "repo": "TauricResearch/TradingAgents",
+  "clone": "TradingAgents",
+  "rank": 1,
+  "category": "app",
+  "summary": "Ask research questions about stocks; agents fetch prices and compute risk. It does not trade.",
+  "status": "partial",
+  "status_note": "Price questions work on the local qwen3.5 model with Yahoo data. Profit, valuation, filings and news need a Tauric API key. Check the date range in every answer: the small model once fetched a year-old range.",
+  "checked": "2026-12-08",
+  "keys": [
+    {
+      "env": "TAURIC_API_KEY",
+      "label": "Tauric data",
+      "signup_url": "https://tauric.ai/signup",
+      "required": false,
+      "cost": "unverified: docs list a default tier with 10,000 credits a day and mention no price or card. Do not add a card",
+      "unlocks": "company profiles, financial statements, filings and news"
+    }
+  ],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "chat",
+      "label": "Chat",
+      "kind": "terminal",
+      "cmd": "./run.sh",
+      "description": "Interactive session. Leave with /exit."
+    },
+    {
+      "id": "ask",
+      "label": "Ask one question",
+      "kind": "task",
+      "cmd": "./ask.sh",
+      "timeout": 600,
+      "input": {
+        "label": "Question",
+        "default": "How has NVDA traded over the last 6 months? Give the return, volatility and max drawdown."
+      }
+    }
+  ]
+}

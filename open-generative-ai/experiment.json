@@ -1,0 +1,19 @@
+{
+  "title": "Open Generative AI",
+  "repo": "Anil-matcha/Open-Generative-AI",
+  "clone": "Open-Generative-AI",
+  "category": "app",
+  "summary": "An image and video generation studio: hosted models through the paid MuAPI service, or Stable Diffusion image models run locally in its desktop app.",
+  "status": "partial",
+  "status_note": "Verified: the web studio serves on :8760, the desktop app process launches, and a 512x512 image was generated locally for free (stable-diffusion.cpp, SD 1.5, about 40 s). All web studios and every video, lip-sync, audio and agent feature need a MuAPI key, which is pay-per-generation, so none of that was tried. The desktop app's own local models are separate downloads of 2.1 to 6.9 GB, not started; local video needs an NVIDIA or AMD GPU.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "generate", "label": "Generate an image locally", "kind": "task", "cmd": "./generate.sh", "timeout": 600, "description": "Free, on-device SD 1.5; the PNG lands in out/.", "input": {"label": "Prompt", "default": "a watercolour painting of a lighthouse at dawn"}},
+    {"id": "start", "label": "Start web studio (needs paid key to generate)", "kind": "service", "cmd": "./start.sh", "url": "http://localhost:8760", "description": "Browse the studio UI."},
+    {"id": "desktop", "label": "Open desktop app (local models)", "kind": "service", "cmd": "./desktop.sh", "description": "Electron app; skip the key prompt and use Settings > Local Models."},
+    {"id": "install-local", "label": "Download local image engine and model (1.8 GB)", "kind": "task", "cmd": "./install-local.sh", "timeout": 3600, "description": "Checksummed; already done once."},
+    {"id": "install", "label": "Install / rebuild", "kind": "task", "cmd": "./install.sh", "timeout": 1200, "description": "npm install, build web UI and desktop renderer, fetch Electron."}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "skill-distill",
+  "repo": "sybil-solutions/skill-distill",
+  "clone": "skill-distill",
+  "category": "skill",
+  "summary": "Skill in which a strong agent rewrites its finished session as a skill a smaller open model can follow, then tests it.",
+  "status": "works",
+  "status_note": "Verified one full trial with a sample task: a local qwen3.5 4B student (pi harness, sandboxed) passed the checks, with many wrong tool calls on the way, and the report was written. The sample skill and verdict were scripted; the Claude teacher action uses your own Claude login and was not launched.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "trial", "label": "Run a student trial (local model)", "kind": "task", "cmd": "./trial.sh", "description": "About 2 minutes. A 4B model follows the sample skill; report in out/run/report.html. A small model can fail some runs.", "timeout": 480},
+    {"id": "summarize", "label": "Summarize a session log", "kind": "task", "cmd": "./summarize.sh", "description": "Turns a Claude Code or Codex .jsonl log into the reference summary.", "timeout": 60, "input": {"label": "Log file path", "default": "samples/reference-session.jsonl"}},
+    {"id": "claude", "label": "Open Claude with the skill", "kind": "terminal", "cmd": "./claude.sh", "description": "Uses your own Claude login. Student adapters for other harnesses run with approvals off; the pi one here is sandboxed."}
+  ]
+}

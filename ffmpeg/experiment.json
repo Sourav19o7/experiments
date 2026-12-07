@@ -1,0 +1,25 @@
+{
+  "title": "FFmpeg",
+  "repo": "FFmpeg/FFmpeg",
+  "clone": "FFmpeg",
+  "category": "cli",
+  "summary": "Converts, inspects and edits audio and video files.",
+  "status": "works",
+  "status_note": "Built from the clone into build/ and used for every action here: the speech, subtitle and waveform demo, inspect, and convert were run and their outputs checked. The build has no external codec libraries (no x264 or LAME); video is encoded with Apple's hardware H.264 encoder.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "demo", "label": "Speech to captioned waveform video", "kind": "task", "cmd": "./demo.sh",
+     "description": "macOS say speaks the text, Whisper subtitles it, FFmpeg renders a waveform MP4 with a subtitle track.", "timeout": 600,
+     "input": {"label": "Text to speak", "default": "This video was assembled on this Mac."}},
+    {"id": "probe", "label": "Inspect a file", "kind": "task", "cmd": "./probe.sh",
+     "description": "Shows container, codecs, size and duration with ffprobe.", "timeout": 60,
+     "input": {"label": "Media file path", "default": "out/waveform.mp4"}},
+    {"id": "convert", "label": "Convert a file", "kind": "task", "cmd": "./convert.sh",
+     "description": "Video becomes H.264 MP4 up to 720p; audio-only becomes AAC m4a. Output goes to out/.", "timeout": 3600,
+     "input": {"label": "Media file path", "default": "out/waveform.mp4"}},
+    {"id": "build", "label": "Rebuild FFmpeg from source", "kind": "task", "cmd": "./build.sh",
+     "description": "Out-of-tree build into build/ (about 8 minutes, 400 MB on disk).", "timeout": 1800}
+  ]
+}

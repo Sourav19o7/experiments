@@ -1,0 +1,17 @@
+{
+  "title": "Craft Anything",
+  "repo": "storytold/craft-anything",
+  "clone": "craft-anything",
+  "category": "cli",
+  "summary": "Inspects programs, files, websites and apps with 320 tools, and has a coding agent build a clean-room version.",
+  "status": "partial",
+  "status_note": "Verified with the signed 0.6.1 release CLI: inspecting a local program, and asking about it with the local Ollama model (a 4B model, so answers can be wrong). Not run: the build step, which needs a coding agent such as Claude Code on your own plan, and website capture, which drives Chrome. The desktop app (136 MB DMG) was not installed.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "inspect", "label": "Inspect a program or file", "kind": "task", "cmd": "./inspect.sh", "timeout": 180, "description": "Deep-mode first look, no AI. Report saved to out/triage.md.", "input": {"label": "File path", "default": "/bin/echo"}},
+    {"id": "ask", "label": "Ask local AI about a program", "kind": "task", "cmd": "./ask.sh", "timeout": 600, "description": "qwen3.5 via Ollama calls the inspection tools and answers.", "input": {"label": "File path", "default": "/usr/bin/yes"}},
+    {"id": "install", "label": "Install CLI (28 MB)", "kind": "task", "cmd": "./install.sh", "timeout": 600, "description": "Checksummed release binary plus the Ollama backend."}
+  ]
+}

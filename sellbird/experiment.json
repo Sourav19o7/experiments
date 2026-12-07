@@ -1,0 +1,85 @@
+{
+  "title": "Sellbird",
+  "repo": "ethanplusai/sellbird",
+  "clone": "sellbird",
+  "category": "app",
+  "summary": "Cold outreach platform that finds businesses and drafts emails, with a local approval dashboard.",
+  "status": "partial",
+  "status_note": "Demo with invented .example contacts works: CSV import, status, export and the dashboard (sending paused, no mailbox, Claude and keychain sealed off). Free OpenStreetMap discovery failed here (overpass-api.de returned 406), and drafting or sending needs your own Claude login and mailbox, which were not set up or tested.",
+  "checked": "2026-12-08",
+  "keys": [
+    {
+      "env": "TINYFISH_API_KEY",
+      "label": "TinyFish search",
+      "signup_url": "https://agent.tinyfish.ai/api-keys",
+      "cost": "free search, no card, 500 an hour (per tinyfish.ai/pricing)",
+      "required": false,
+      "unlocks": "finding businesses by web search (not tested without a key)"
+    },
+    {
+      "env": "REOON_API_KEY",
+      "label": "Reoon email checker",
+      "signup_url": "https://www.reoon.com/email-verifier/",
+      "cost": "free 20 a day, up to 600 a month, no card; API after account review",
+      "required": false,
+      "unlocks": "verifying addresses; without a checker nothing is ever sendable"
+    },
+    {
+      "env": "HUNTER_API_KEY",
+      "label": "Hunter",
+      "signup_url": "https://hunter.io/users/sign_up",
+      "cost": "free plan 50 credits a month; API access and card requirement unverified",
+      "required": false,
+      "unlocks": "looking up a company's email pattern"
+    },
+    {
+      "env": "ZEROBOUNCE_API_KEY",
+      "label": "ZeroBounce",
+      "signup_url": "https://www.zerobounce.net/members/signup",
+      "cost": "100 free a month, may need a business-domain address; card requirement unverified",
+      "required": false,
+      "unlocks": "checking Google Workspace and Microsoft 365 catch-all domains"
+    }
+  ],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "demo",
+      "label": "Load demo contacts",
+      "kind": "task",
+      "cmd": "./demo.sh",
+      "description": "Pauses sending, imports 3 invented contacts, shows status and exports a CSV. Emails nobody.",
+      "timeout": 120
+    },
+    {
+      "id": "dashboard",
+      "label": "Start demo dashboard",
+      "kind": "service",
+      "cmd": "./dashboard.sh",
+      "url": "http://127.0.0.1:5555/",
+      "description": "Unlock it with the link printed in the log, or run the link action."
+    },
+    {
+      "id": "link",
+      "label": "Show dashboard unlock link",
+      "kind": "task",
+      "cmd": "./link.sh",
+      "timeout": 30
+    },
+    {
+      "id": "providers",
+      "label": "List discovery sources and costs",
+      "kind": "task",
+      "cmd": "./providers.sh",
+      "timeout": 60
+    },
+    {
+      "id": "setup",
+      "label": "Real setup wizard (your accounts)",
+      "kind": "terminal",
+      "cmd": "./setup.sh",
+      "description": "Optional and not tested. Warning: it reads your Claude login token from the macOS keychain and sends it to api.anthropic.com to show your quota. It also asks for a mailbox."
+    }
+  ],
+  "rank": 7
+}

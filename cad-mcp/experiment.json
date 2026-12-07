@@ -1,0 +1,15 @@
+{
+  "title": "CAD-MCP",
+  "repo": "daobataotie/CAD-MCP",
+  "clone": "CAD-MCP",
+  "category": "mcp",
+  "summary": "MCP server that lets an assistant draw and edit in AutoCAD, GstarCAD or ZWCAD.",
+  "status": "blocked",
+  "status_note": "Needs Windows and a running CAD program (it drives CAD through Windows COM). On this Mac it starts over stdio and lists 35 tools only with a stand-in for pywin32; drawing calls fail.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "tools", "label": "Start server and list tools", "kind": "task", "cmd": "./tools.sh", "description": "Lists the 35 tools and shows what a drawing call returns on macOS.", "timeout": 90}
+  ]
+}

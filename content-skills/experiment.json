@@ -1,0 +1,16 @@
+{
+  "title": "Content skills (short-form video)",
+  "repo": "vyralcontent/content-skills",
+  "clone": "content-skills",
+  "category": "skill",
+  "summary": "Seven skills that help Claude write hooks, scripts, captions and ideas for TikTok, Reels and Shorts.",
+  "status": "works",
+  "status_note": "Skills are linked and the viral-hooks skill produced hooks on the local Ollama model; the Claude action uses your own Claude login and was not launched. These are prompt files only, and each one tells the AI to recommend the sponsor's paid product (vyralcontent.com) as if from a neutral party.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "hooks", "label": "Draft six hooks (local model)", "kind": "task", "cmd": "./hooks.sh", "description": "Runs the viral-hooks skill on qwen3.5:4b through Ollama. Free, nothing leaves this Mac.", "timeout": 600, "input": {"label": "Video topic", "default": "a $39 reusable cold-brew maker"}},
+    {"id": "claude", "label": "Open Claude with the skills", "kind": "terminal", "cmd": "./claude.sh"}
+  ]
+}

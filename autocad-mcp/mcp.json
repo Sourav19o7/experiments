@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "autocad-mcp": {
+      "command": "/Users/souravdey/Projects/experiments/autocad-mcp/.venv/bin/python",
+      "args": ["-B", "-m", "autocad_mcp"],
+      "env": {"AUTOCAD_MCP_BACKEND": "ezdxf"}
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "title": "yt-dlp",
+  "repo": "yt-dlp/yt-dlp",
+  "clone": "yt-dlp",
+  "category": "cli",
+  "summary": "Downloads video or audio from a link to YouTube and many other sites.",
+  "status": "works",
+  "status_note": "Verified on Blender's Big Buck Bunny (Creative Commons) from YouTube: details, 20 s clip, full 480p download and mp3 extraction; details also read from Wikimedia Commons. Only download what you are allowed to; other sites were not tried.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "info", "label": "Show video details", "kind": "task", "cmd": "./info.sh",
+     "description": "Title, uploader, license and length, without downloading.", "timeout": 120,
+     "input": {"label": "Video URL (Creative Commons or public domain)", "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"}},
+    {"id": "clip", "label": "Download first 20 seconds", "kind": "task", "cmd": "./download.sh clip",
+     "description": "Saves a 480p MP4 clip to out/.", "timeout": 600,
+     "input": {"label": "Video URL (Creative Commons or public domain)", "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"}},
+    {"id": "video", "label": "Download full video (480p)", "kind": "task", "cmd": "./download.sh full",
+     "description": "Saves an MP4 to out/. The default film is about 60 MB.", "timeout": 3600,
+     "input": {"label": "Video URL (Creative Commons or public domain)", "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"}},
+    {"id": "audio", "label": "Download audio as MP3", "kind": "task", "cmd": "./download.sh audio",
+     "description": "Saves the soundtrack to out/.", "timeout": 3600,
+     "input": {"label": "Video URL (Creative Commons or public domain)", "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"}}
+  ]
+}

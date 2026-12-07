@@ -1,0 +1,20 @@
+{
+  "title": "HyperFrames",
+  "repo": "heygen-com/hyperframes",
+  "clone": "hyperframes",
+  "category": "library",
+  "summary": "Turns HTML and CSS animations into MP4 videos, with a browser studio for editing them.",
+  "status": "works",
+  "status_note": "Rendered a 5 s 1280x720 video and opened the Studio on localhost, using the published hyperframes 0.10.21 in app/ rather than building the clone. Telemetry is off and the CLI's home folder is redirected to .home/; the HeyGen cloud, sign-in and agent-skill features were not tried.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "render", "label": "Render a title video", "kind": "task", "cmd": "./render.sh",
+     "description": "Renders video/index.html with your title to out/title.mp4.", "timeout": 600,
+     "input": {"label": "Title text", "default": "Made with HyperFrames on this Mac"}},
+    {"id": "preview", "label": "Start HyperFrames Studio", "kind": "service", "cmd": "./preview.sh", "url": "http://localhost:8715"},
+    {"id": "install", "label": "Reinstall package and browser (about 120 MB)", "kind": "task", "cmd": "./setup.sh",
+     "description": "npm ci in app/ plus the headless Chrome used for rendering.", "timeout": 900}
+  ]
+}

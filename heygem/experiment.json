@@ -1,0 +1,15 @@
+{
+  "title": "HeyGem / Duix-Avatar",
+  "repo": "duixcom/Duix-Avatar",
+  "clone": "Duix-Avatar",
+  "category": "app",
+  "summary": "Clones a face and voice offline and renders talking-avatar videos.",
+  "status": "blocked",
+  "status_note": "Cannot run on this Mac: every compose file sets runtime: nvidia and a GPU reservation, the smallest image is amd64 only (5.0 GB download), and the desktop client ships for Windows and Linux only. Nothing was pulled or run. It needs a Windows or Ubuntu 22.04 machine with an NVIDIA card.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "preflight", "label": "Check GPU requirements", "kind": "task", "cmd": "./preflight.sh", "timeout": 60, "description": "Exits with an error here, listing what is missing."}
+  ]
+}

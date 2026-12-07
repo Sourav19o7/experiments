@@ -1,0 +1,23 @@
+{
+  "title": "OmniVoice",
+  "repo": "k2-fsa/OmniVoice",
+  "clone": "OmniVoice",
+  "category": "library",
+  "summary": "Speaks text in a voice you describe or copy from a short recording, in 600+ languages.",
+  "status": "works",
+  "status_note": "Voice design, voice cloning from a synthetic macOS voice, and the web UI all produced speech on this Mac's GPU that Whisper read back correctly. Only English was tried, quality against paid tools was not judged, and generating a few seconds of audio took 10 to 85 s depending on how busy the machine was.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "design", "label": "Speak in a described voice", "kind": "task", "cmd": "./design.sh",
+     "description": "Format: text | voice attributes. Writes out/design.wav.", "timeout": 900,
+     "input": {"label": "Text | voice", "default": "Hello from OmniVoice, running entirely on this Mac. | female, young adult, british accent"}},
+    {"id": "clone", "label": "Clone a voice", "kind": "task", "cmd": "./clone.sh",
+     "description": "Copies the voice in a 3-10 s clip onto a new sentence (out/clone.wav). Only use voices you have permission to copy.", "timeout": 900,
+     "input": {"label": "Reference audio path", "default": "out/reference.wav"}},
+    {"id": "web", "label": "Start web UI", "kind": "service", "cmd": "./web.sh", "url": "http://localhost:8730"},
+    {"id": "install", "label": "Download model weights (3.3 GB) if missing", "kind": "task", "cmd": "./install.sh",
+     "description": "Creates the Python environment and fetches k2-fsa/OmniVoice. Already done on this Mac.", "timeout": 3600}
+  ]
+}

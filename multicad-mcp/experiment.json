@@ -1,0 +1,16 @@
+{
+  "title": "multiCAD MCP",
+  "repo": "AnCode666/multiCAD-mcp",
+  "clone": "multiCAD-mcp",
+  "category": "mcp",
+  "summary": "MCP server and web panel for controlling AutoCAD, ZWCAD, GstarCAD or BricsCAD.",
+  "status": "blocked",
+  "status_note": "Needs Windows and a running CAD program (Windows COM). On this Mac it starts over stdio with stand-ins for pywin32 and lists 7 tools, and the web panel loads showing no CAD connected; nothing can be drawn.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "tools", "label": "Start server and list tools", "kind": "task", "cmd": "./tools.sh", "description": "Lists the 7 tools and shows what connecting returns on macOS.", "timeout": 90},
+    {"id": "web", "label": "Open web panel", "kind": "service", "cmd": "./web.sh", "url": "http://127.0.0.1:8761/", "description": "The project's own panel. It stays disconnected on macOS."}
+  ]
+}

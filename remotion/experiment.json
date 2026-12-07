@@ -1,0 +1,20 @@
+{
+  "title": "Remotion",
+  "repo": "remotion-dev/remotion",
+  "clone": "remotion",
+  "category": "library",
+  "summary": "Makes videos from React code, with a browser studio for previewing them.",
+  "status": "works",
+  "status_note": "Rendered a 5 s 1280x720 title video and opened the Studio on localhost, using the published 4.0.549 packages in app/ rather than building the clone. Free for individuals and for-profit teams of up to 3 people; larger companies need a paid license.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "render", "label": "Render a title video", "kind": "task", "cmd": "./render.sh",
+     "description": "Renders your title as an animated MP4 at out/title.mp4.", "timeout": 600,
+     "input": {"label": "Title text", "default": "Made with Remotion on this Mac"}},
+    {"id": "studio", "label": "Start Remotion Studio", "kind": "service", "cmd": "./studio.sh", "url": "http://localhost:8710"},
+    {"id": "install", "label": "Reinstall packages and browser (about 200 MB)", "kind": "task", "cmd": "./setup.sh",
+     "description": "npm ci in app/ plus Remotion's headless Chrome.", "timeout": 900}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Trader skill (investing)",
+  "repo": "Jakeschincariol/trader-skill",
+  "clone": "trader-skill",
+  "category": "skill",
+  "summary": "Eleven Claude skills that copy a fund's 13F, size trades to a budget, check them against risk limits and watch news and Congress filings.",
+  "status": "works",
+  "status_note": "Budget, risk, ticket, rebalance, screener, quotes, headlines and House filings helpers ran; 175 upstream tests pass. SEC tools (13F, earnings) need your own SEC_USER_AGENT and were not run live. The Claude action uses your own Claude login and was not launched; no broker is connected and nothing can place an order.",
+  "checked": "2026-12-08",
+  "keys": [
+    {"env": "SEC_USER_AGENT", "label": "SEC identity (your name and email, not a key)", "signup_url": "https://www.sec.gov/os/accessing-edgar-data", "cost": "free, no account", "required": false, "unlocks": "13F copying and SEC filings; the value is sent to sec.gov with each request. Quote it in .env, e.g. \"Your Name you@example.com\"."}
+  ],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "demo", "label": "Size and risk-check a portfolio", "kind": "task", "cmd": "./demo.sh", "description": "Splits a budget over Berkshire's top 5 (bundled example), checks each order and prints the tickets. Offline, places nothing.", "timeout": 60, "input": {"label": "Budget in dollars", "default": "5000"}},
+    {"id": "risk", "label": "Risk-check one order", "kind": "task", "cmd": "./risk.sh", "description": "PASS or BLOCK for a single buy on a $5,000 paper account. Offline.", "timeout": 60, "input": {"label": "Ticker and dollars", "default": "AAPL 1500"}},
+    {"id": "rebalance", "label": "Rebalance and screen sample data", "kind": "task", "cmd": "./rebalance.sh", "description": "Proposes trades after adding cash to a sample portfolio, then runs the stock screener. Offline.", "timeout": 60, "input": {"label": "New cash in dollars", "default": "2000"}},
+    {"id": "congress", "label": "List a Congress member's trade filings", "kind": "task", "cmd": "./congress.sh", "description": "Live from the House Clerk's public index.", "timeout": 120, "input": {"label": "Member last name", "default": "pelosi"}},
+    {"id": "news", "label": "Quotes and headlines", "kind": "task", "cmd": "./news.sh", "description": "Live delayed quotes and 24h headlines from Yahoo Finance.", "timeout": 120, "input": {"label": "Tickers", "default": "AAPL KO"}},
+    {"id": "copy13f", "label": "Copy a fund's 13F (needs SEC identity)", "kind": "task", "cmd": "./copy13f.sh", "description": "Top 5 weights from the latest 13F on SEC EDGAR. Set SEC_USER_AGENT first.", "timeout": 180, "input": {"label": "Fund CIK number", "default": "1067983"}},
+    {"id": "claude", "label": "Open Claude with the skills", "kind": "terminal", "cmd": "./claude.sh"}
+  ]
+}

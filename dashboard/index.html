@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiments</title>
+<style>
+  :root { --bg:#f6f6f4; --panel:#fff; --text:#1c1c1a; --muted:#6b6b66; --line:#e2e2dd; --accent:#2f5bd3;
+          --ok:#1d7a46; --warn:#9a6200; --bad:#b3261e; --code:#f0f0ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161615; --panel:#1f1f1d; --text:#ececE6; --muted:#9b9b93; --line:#33332f; --accent:#8aa9ff;
+            --ok:#63c48d; --warn:#e0a84a; --bad:#ff8a80; --code:#121211; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; gap:12px; align-items:center; padding:12px 18px; border-bottom:1px solid var(--line); background:var(--panel); position:sticky; top:0; z-index:2; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  main { display:grid; grid-template-columns:330px minmax(0,1fr); height:calc(100vh - 58px); }
+  nav { overflow:auto; border-right:1px solid var(--line); }
+  section { overflow:auto; padding:20px 24px 60px; }
+  .item { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:10px 16px; }
+  .item.on { background:var(--panel); box-shadow:inset 3px 0 0 var(--accent); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .between { justify-content:space-between; }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+  .badge { font-size:11px; border:1px solid currentColor; border-radius:99px; padding:0 8px; white-space:nowrap; }
+  .works,.ok { color:var(--ok); } .partial,.needs-key { color:var(--warn); } .blocked,.bad { color:var(--bad); }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:5px 12px; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:var(--panel); }
+  button.danger { color:var(--bad); border-color:var(--bad); }
+  button:disabled { opacity:.5; cursor:default; }
+  input, select, textarea { background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:5px 9px; }
+  textarea { width:100%; min-height:320px; font:12px/1.5 ui-monospace, Menlo, monospace; background:var(--code); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 14px; }
+  h2 { margin:0 0 4px; font-size:21px; }
+  h3 { margin:22px 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  pre { background:var(--code); border-radius:7px; padding:10px 12px; margin:10px 0 0; max-height:360px; overflow:auto; white-space:pre-wrap; word-break:break-word; font:12px/1.5 ui-monospace, Menlo, monospace; }
+  a { color:var(--accent); }
+  #toast { position:fixed; bottom:16px; right:16px; background:var(--text); color:var(--bg); padding:9px 14px; border-radius:8px; display:none; max-width:420px; }
+  dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:12px; max-width:440px; }
+  @media (max-width:760px) { main { grid-template-columns:1fr; height:auto; } nav { max-height:40vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Experiments</h1>
+  <button id="tab-list">All experiments</button>
+  <button id="tab-keys">API keys</button>
+  <input id="search" placeholder="Search" aria-label="Search">
+  <select id="filter" aria-label="Filter by status">
+    <option value="">Any status</option><option>works</option><option>partial</option>
+    <option>needs-key</option><option>blocked</option><option>not set up</option>
+  </select>
+  <button id="check-all">Check all</button>
+  <span id="counts" class="muted small"></span>
+</header>
+<main><nav id="list"></nav><section id="detail"></section></main>
+<div id="toast" role="status"></div>
+<dialog id="confirm"></dialog>
+<script>
+const TOKEN = "__TOKEN__";
+const $ = (id) => document.getElementById(id);
+let experiments = [], selected = location.hash.slice(1), view = "list", openLog = {};
+
+function el(tag, props, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value !== undefined && value !== null && value !== false) node[key] = value;
+  }
+  node.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+  return node;
+}
+
+async function api(path, body) {
+  const response = await fetch("/api/" + path, {
+    method: body ? "POST" : "GET",
+    headers: { "X-Token": TOKEN },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || response.statusText);
+  return data;
+}
+
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => ($("toast").style.display = "none"), 4500);
+}
+const guard = (fn) => async (...args) => { try { await fn(...args); } catch (error) { toast(error.message); } };
+
+const size = (bytes) => bytes === null || bytes === undefined ? "" :
+  bytes > 1e9 ? (bytes / 1e9).toFixed(1) + " GB" : bytes > 1e6 ? Math.round(bytes / 1e6) + " MB" : Math.round(bytes / 1e3) + " KB";
+const badge = (status) => el("span", { className: "badge " + status.replace(/ /g, "-") }, status);
+const running = (x) => Object.values(x.jobs).some((j) => j.running);
+const link = (url, text) => /^https?:\/\//.test(url || "") ? el("a", { href: url, target: "_blank", rel: "noreferrer" }, text) : text;
+
+function visible() {
+  const query = $("search").value.toLowerCase(), status = $("filter").value;
+  return experiments
+    .filter((x) => !status || x.status === status)
+    .filter((x) => [x.name, x.title, x.summary, x.category, x.repo].join(" ").toLowerCase().includes(query))
+    .sort((a, b) => (running(b) - running(a)) || ((a.rank ?? 999) - (b.rank ?? 999)) || a.name.localeCompare(b.name));
+}
+
+function renderList() {
+  $("list").replaceChildren(...visible().map((x) =>
+    el("button", { className: "item" + (x.name === selected && view === "list" ? " on" : ""), onclick: () => select(x.name) },
+      el("div", { className: "row between" }, el("strong", {}, x.title), badge(x.status)),
+      el("div", { className: "muted small" }, x.summary),
+      el("div", { className: "small row" },
+        running(x) && el("span", { className: "ok" }, "● running"),
+        x.check && x.check.ok === true && el("span", { className: "ok" }, "✓ healthy"),
+        x.check && x.check.ok === false && el("span", { className: "bad" }, "✗ check failed"),
+        el("span", { className: "muted" }, [x.category, size(x.size)].filter(Boolean).join(" · "))))));
+  const total = experiments.reduce((sum, x) => sum + (x.size || 0), 0);
+  $("counts").textContent = `${experiments.length} experiments · ${experiments.filter(running).length} running · ${size(total)}`;
+}
+
+function select(name) {
+  selected = name; view = "list"; location.hash = name;
+  renderList(); guard(renderDetail)();
+}
+
+function keyRow(x, key) {
+  const input = el("input", { type: "password", placeholder: key.saved ? "saved (paste to replace)" : "paste key here", autocomplete: "off", size: 34 });
+  input.setAttribute("aria-label", key.env);
+  const save = (value) => guard(async () => {
+    await api(`experiments/${x.name}/keys`, { env: key.env, value });
+    input.value = "";
+    toast(value ? "Key saved" : "Key removed");
+    await refresh(); view === "keys" ? renderKeys() : await renderDetail();
+  })();
+  return el("div", { className: "card" },
+    el("div", { className: "row between" },
+      el("strong", {}, `${key.label || key.env} `, el("span", { className: "muted small" }, key.env)),
+      el("span", { className: "badge " + (key.saved ? "ok" : key.required ? "bad" : "muted") }, key.saved ? "saved" : key.required ? "required" : "optional")),
+    el("div", { className: "small muted" }, [key.unlocks, key.cost].filter(Boolean).join(" · ")),
+    el("div", { className: "row" }, input,
+      el("button", { onclick: () => input.value.trim() && save(input.value) }, "Save"),
+      key.saved && el("button", { onclick: () => save("") }, "Remove"),
+      link(key.signup_url, "Get a key ↗")),
+    view === "keys" && el("div", { className: "small muted" }, "For ", x.title));
+}
+
+function renderKeys() {
+  const rows = experiments.flatMap((x) => x.keys.map((key) => keyRow(x, key)));
+  $("detail").replaceChildren(
+    el("h2", {}, "API keys"),
+    el("p", { className: "muted" }, "Keys are stored in a .env file inside each experiment folder, readable only by you. Keys from your shell are never passed to experiments."),
+    ...(rows.length ? rows : [el("p", {}, "No experiment asks for a key.")]));
+}
+
+function actionCard(x, action) {
+  const job = x.jobs[action.id];
+  const input = action.input && el("input", { value: openLog[x.name + "/" + action.id + "/input"] ?? action.input.default ?? "", size: 48,
+    oninput: (e) => (openLog[x.name + "/" + action.id + "/input"] = e.target.value) });
+  if (input) input.setAttribute("aria-label", action.input.label || "Input");
+  const run = guard(async () => {
+    await api(`experiments/${x.name}/run/${action.id}`, { input: input ? input.value : undefined });
+    if (action.kind === "terminal") return toast("Opened in Terminal");
+    openLog[x.name + "/" + action.id] = true;
+    await refresh(); await renderDetail();
+  });
+  const stop = guard(async () => {
+    toast("Stopping…");
+    await api(`experiments/${x.name}/stop/${action.id}`, {});
+    await refresh(); await renderDetail();
+  });
+  const active = job && job.running;
+  const state = !job ? "" : active ? (job.kind === "service" ? (job.ready ? "ready" : "starting…") : `running ${job.seconds}s`)
+    : job.timed_out ? "timed out" : job.stopped ? "stopped" : job.exit === 0 ? `done in ${job.seconds}s` : `failed (exit ${job.exit})`;
+  const log = el("pre", { id: "log-" + action.id, hidden: !openLog[x.name + "/" + action.id] });
+  return el("div", { className: "card" },
+    el("div", { className: "row between" }, el("strong", {}, action.label || action.id),
+      el("span", { id: "state-" + action.id, className: "small " + (active || job?.exit === 0 ? "ok" : job && !job.stopped ? "bad" : "muted") }, state)),
+    action.description && el("div", { className: "muted small" }, action.description),
+    input && el("div", { className: "row small" }, el("span", {}, action.input.label || "Input"), input),
+    el("div", { className: "row" },
+      active ? el("button", { className: "danger", onclick: stop }, "Stop")
+             : el("button", { className: "primary", onclick: run }, action.kind === "terminal" ? "Open in Terminal" : action.kind === "service" ? "Start" : "Run"),
+      active && job.ready && link(action.url, "Open " + action.url + " ↗"),
+      job && el("button", { onclick: () => { openLog[x.name + "/" + action.id] = log.hidden; log.hidden = !log.hidden; pollLogs(); } }, "Log"),
+      el("code", { className: "muted small" }, action.cmd)),
+    log);
+}
+
+async function renderDetail() {
+  if (view === "keys") return renderKeys();
+  const x = experiments.find((e) => e.name === selected);
+  if (!x) return $("detail").replaceChildren(el("p", { className: "muted" }, "Pick an experiment on the left."));
+  const more = await api(`experiments/${x.name}`);
+  const editorArea = el("textarea", { hidden: true, spellcheck: false });
+  const saveButton = el("button", { className: "primary", hidden: true }, "Save");
+  const picker = el("select", {}, el("option", { value: "" }, "Choose a file to edit…"), more.files.map((f) => el("option", { value: f }, f)));
+  picker.setAttribute("aria-label", "File to edit");
+  picker.onchange = guard(async () => {
+    editorArea.hidden = saveButton.hidden = !picker.value;
+    if (picker.value) editorArea.value = (await api(`experiments/${x.name}/file?name=${encodeURIComponent(picker.value)}`)).content;
+  });
+  saveButton.onclick = guard(async () => {
+    await api(`experiments/${x.name}/file`, { name: picker.value, content: editorArea.value });
+    toast("Saved. The previous version is kept in dashboard/state/backups.");
+    await refresh();
+  });
+  const open = (what, file) => guard(() => api(`experiments/${x.name}/open`, { what, file }))();
+  const check = guard(async () => { toast("Checking…"); await api(`experiments/${x.name}/check`, {}); await refresh(); await renderDetail(); });
+
+  const parts = [
+    el("div", { className: "row" }, el("h2", {}, x.title), badge(x.status)),
+    el("div", {}, x.summary),
+    el("div", { className: "muted small" }, x.repo ? link("https://github.com/" + x.repo, x.repo) : "", " · ", x.path, x.size ? " · " + size(x.size) : ""),
+    x.status_note && el("div", { className: "card" }, x.status_note, x.checked && el("div", { className: "muted small" }, "Set up and tested " + x.checked)),
+    el("div", { className: "row" },
+      el("button", { onclick: check, disabled: !x.has_check }, "Check health"),
+      el("button", { onclick: () => open("finder") }, "Show in Finder"),
+      el("button", { onclick: () => open("terminal") }, "Terminal here"),
+      el("button", { onclick: () => open("editor") }, "Open in editor")),
+    x.check && el("pre", { className: x.check.ok === false ? "bad" : "" },
+      (x.check.ok === true ? "✓ healthy  " : x.check.ok === false ? "✗ failed  " : "") + new Date(x.check.at * 1000).toLocaleString() + "\n" + x.check.output),
+    el("h3", {}, "Run"),
+    ...(x.actions.length ? x.actions.map((a) => actionCard(x, a)) : [el("p", { className: "muted" }, "No actions defined yet.")]),
+    x.keys.length ? el("h3", {}, "Keys") : null,
+    ...x.keys.map((k) => keyRow(x, k)),
+    el("h3", {}, "Outputs"),
+    more.outputs.length
+      ? el("div", { className: "card" }, more.outputs.map((o) => el("div", { className: "row between" },
+          el("span", {}, o.path, " ", el("span", { className: "muted small" }, size(o.size))),
+          el("button", { onclick: () => open("output", o.path) }, "Open"))))
+      : el("p", { className: "muted" }, "Nothing yet."),
+    el("h3", {}, "Modify"),
+    el("div", { className: "row" }, picker, saveButton), editorArea,
+    el("h3", {}, "Delete"),
+    el("button", { className: "danger", onclick: () => askDelete(x) }, "Move to Trash…")];
+  $("detail").replaceChildren(...parts.filter(Boolean));
+  await pollLogs();
+}
+
+function askDelete(x) {
+  const input = el("input", { placeholder: x.name });
+  input.setAttribute("aria-label", "Folder name");
+  const go = el("button", { className: "danger", disabled: true }, "Move to Trash");
+  input.oninput = () => (go.disabled = input.value !== x.name);
+  go.onclick = guard(async () => {
+    await api(`experiments/${x.name}/delete`, { confirm: input.value });
+    $("confirm").close(); toast(`${x.name} moved to the Trash`);
+    selected = ""; location.hash = ""; await refresh(); await renderDetail();
+  });
+  $("confirm").replaceChildren(
+    el("h3", {}, `Delete ${x.title}?`),
+    el("p", {}, `The whole ${x.name} folder (clone, notes, outputs and saved keys) goes to the Trash, so you can restore it. Docker images, Ollama models and package caches it created stay on disk.`),
+    el("p", {}, "Type ", el("strong", {}, x.name), " to confirm."),
+    input,
+    el("div", { className: "row" }, go, el("button", { onclick: () => $("confirm").close() }, "Cancel")));
+  $("confirm").showModal();
+}
+
+async function pollLogs() {
+  const x = experiments.find((e) => e.name === selected);
+  if (!x || view !== "list") return;
+  for (const action of x.actions) {
+    const node = $("log-" + action.id);
+    if (!node || node.hidden) continue;
+    const { log, job } = await api(`experiments/${x.name}/log/${action.id}`);
+    if (job?.running && job.kind === "task") $("state-" + action.id).textContent = `running ${job.seconds}s`;
+    const atEnd = node.scrollHeight - node.scrollTop - node.clientHeight < 30 || !node.textContent;
+    node.textContent = log || "(no output yet)";
+    if (atEnd) node.scrollTop = node.scrollHeight;
+  }
+}
+
+async function refresh() {
+  experiments = await api("experiments");
+  renderList();
+}
+
+const jobsState = () => JSON.stringify(experiments.find((e) => e.name === selected)?.jobs, (k, v) => (k === "seconds" ? undefined : v));
+
+$("search").oninput = $("filter").onchange = renderList;
+$("tab-list").onclick = () => { view = "list"; renderList(); guard(renderDetail)(); };
+$("tab-keys").onclick = () => { view = "keys"; renderList(); renderKeys(); };
+$("check-all").onclick = guard(async () => {
+  const button = $("check-all");
+  button.disabled = true;
+  const todo = experiments.filter((x) => x.has_check);
+  for (const [i, x] of todo.entries()) {
+    button.textContent = `Checking ${i + 1}/${todo.length}`;
+    await api(`experiments/${x.name}/check`, {});
+    await refresh();
+  }
+  button.textContent = "Check all"; button.disabled = false;
+  await renderDetail();
+});
+
+guard(async () => {
+  await refresh();
+  if (!experiments.some((x) => x.name === selected)) selected = visible()[0]?.name || "";
+  renderList(); await renderDetail();
+  setInterval(guard(async () => {
+    const before = jobsState();
+    await refresh();
+    if (view !== "list") return;
+    // A full redraw would wipe whatever is being typed or edited, so it only happens when a job changes state.
+    if (jobsState() !== before && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) await renderDetail();
+    else await pollLogs();
+  }), 2500);
+})();
+</script>
+</body>
+</html>
