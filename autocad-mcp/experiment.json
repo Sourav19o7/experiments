@@ -10,8 +10,32 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "draw", "label": "Draw a room to DXF", "kind": "task", "cmd": "./draw.sh", "description": "Draws walls, door, table and dimensions over MCP. Output: out/room.dxf and out/room.png.", "timeout": 120, "input": {"label": "Width and height", "default": "60 40"}},
-    {"id": "tools", "label": "List tools and backend status", "kind": "task", "cmd": "./tools.sh", "description": "Starts the server over stdio and reports what the backend can do.", "timeout": 120},
-    {"id": "claude", "label": "Open Claude with this server", "kind": "terminal", "cmd": "./claude.sh"}
-  ]
+    {
+      "id": "draw",
+      "label": "Draw a room to DXF",
+      "kind": "task",
+      "cmd": "./draw.sh",
+      "description": "Draws walls, door, table and dimensions over MCP. Output: out/room.dxf and out/room.png.",
+      "timeout": 120,
+      "input": {
+        "label": "Width and height",
+        "default": "60 40"
+      }
+    },
+    {
+      "id": "tools",
+      "label": "List tools and backend status",
+      "kind": "task",
+      "cmd": "./tools.sh",
+      "description": "Starts the server over stdio and reports what the backend can do.",
+      "timeout": 120
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with this server",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 14
 }
