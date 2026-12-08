@@ -10,8 +10,32 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "assemble", "label": "Assemble a demo video locally", "kind": "task", "cmd": "./assemble.sh", "description": "Test-pattern clips plus macOS narration through the skill's assembly script. Output: out/demo/final.mp4.", "timeout": 300, "input": {"label": "First narration line", "default": "This video was put together entirely on your Mac, with the assembly script that ships in the skill pack."}},
-    {"id": "tests", "label": "Run the offline script tests", "kind": "task", "cmd": "./tests.sh", "description": "Upstream's local assembly, caption and timeline tests.", "timeout": 600},
-    {"id": "claude", "label": "Open Claude with the skills", "kind": "terminal", "cmd": "./claude.sh"}
-  ]
+    {
+      "id": "assemble",
+      "label": "Assemble a demo video locally",
+      "kind": "task",
+      "cmd": "./assemble.sh",
+      "description": "Test-pattern clips plus macOS narration through the skill's assembly script. Output: out/demo/final.mp4.",
+      "timeout": 300,
+      "input": {
+        "label": "First narration line",
+        "default": "This video was put together entirely on your Mac, with the assembly script that ships in the skill pack."
+      }
+    },
+    {
+      "id": "tests",
+      "label": "Run the offline script tests",
+      "kind": "task",
+      "cmd": "./tests.sh",
+      "description": "Upstream's local assembly, caption and timeline tests.",
+      "timeout": 600
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 19
 }
