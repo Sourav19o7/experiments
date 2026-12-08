@@ -1,0 +1,45 @@
+{
+  "title": "Find Skills (skills CLI)",
+  "repo": "vercel-labs/skills",
+  "clone": "skills",
+  "category": "cli",
+  "summary": "Searches the public skills.sh directory for add-on skills for coding agents and shows what a repository offers.",
+  "status": "works",
+  "status_note": "Search returned ranked results from skills.sh and listing showed the 9 skills in vercel-labs/agent-skills; nothing was installed. The bundled find-skills skill tells an agent to install with -g -y, so the workspace asks you before any install.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "search",
+      "label": "Search for a skill",
+      "kind": "task",
+      "cmd": "./search.sh",
+      "description": "Queries skills.sh. Your search words are sent there; nothing is installed.",
+      "timeout": 120,
+      "input": {
+        "label": "Search words",
+        "default": "react performance"
+      }
+    },
+    {
+      "id": "list",
+      "label": "List a repo's skills",
+      "kind": "task",
+      "cmd": "./list.sh",
+      "description": "Fetches the repository to a temporary folder and lists its skills without installing.",
+      "timeout": 180,
+      "input": {
+        "label": "GitHub owner/repo",
+        "default": "vercel-labs/agent-skills"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with find-skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 28
+}
