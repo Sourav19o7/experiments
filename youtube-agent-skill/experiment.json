@@ -10,11 +10,72 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "hook", "label": "Score a hook", "kind": "task", "cmd": "./hook.sh", "description": "Five-property score and the formula it matches.", "timeout": 60, "input": {"label": "Opening line", "default": "I let a script edit my videos for a week and it cut 40 percent"}},
-    {"id": "title", "label": "Lint a title and thumbnail", "kind": "task", "cmd": "./title.sh", "description": "Checks length, duplication and vagueness.", "timeout": 60, "input": {"label": "Title | thumbnail words", "default": "I let a script edit 7 videos | IT CUT 40%"}},
-    {"id": "edit", "label": "Cut list and chapters from a transcript", "kind": "task", "cmd": "./edit.sh", "description": "Dead air, filler and retakes with timecodes, then chapters.", "timeout": 60, "input": {"label": "Transcript (.srt, .vtt or whisper .json)", "default": "samples/transcript.srt"}},
-    {"id": "retention", "label": "Read a retention export", "kind": "task", "cmd": "./retention.sh", "description": "Hook leak, cliffs and slide from a YouTube Studio CSV.", "timeout": 60, "input": {"label": "Retention CSV", "default": "samples/retention.csv"}},
-    {"id": "outliers", "label": "Rank videos against their channel", "kind": "task", "cmd": "./outliers.sh", "description": "Finds videos that beat their own channel's median.", "timeout": 60, "input": {"label": "Collected videos JSON", "default": "samples/collected.json"}},
-    {"id": "claude", "label": "Open Claude with the skills", "kind": "terminal", "cmd": "./claude.sh"}
-  ]
+    {
+      "id": "hook",
+      "label": "Score a hook",
+      "kind": "task",
+      "cmd": "./hook.sh",
+      "description": "Five-property score and the formula it matches.",
+      "timeout": 60,
+      "input": {
+        "label": "Opening line",
+        "default": "I let a script edit my videos for a week and it cut 40 percent"
+      }
+    },
+    {
+      "id": "title",
+      "label": "Lint a title and thumbnail",
+      "kind": "task",
+      "cmd": "./title.sh",
+      "description": "Checks length, duplication and vagueness.",
+      "timeout": 60,
+      "input": {
+        "label": "Title | thumbnail words",
+        "default": "I let a script edit 7 videos | IT CUT 40%"
+      }
+    },
+    {
+      "id": "edit",
+      "label": "Cut list and chapters from a transcript",
+      "kind": "task",
+      "cmd": "./edit.sh",
+      "description": "Dead air, filler and retakes with timecodes, then chapters.",
+      "timeout": 60,
+      "input": {
+        "label": "Transcript (.srt, .vtt or whisper .json)",
+        "default": "samples/transcript.srt"
+      }
+    },
+    {
+      "id": "retention",
+      "label": "Read a retention export",
+      "kind": "task",
+      "cmd": "./retention.sh",
+      "description": "Hook leak, cliffs and slide from a YouTube Studio CSV.",
+      "timeout": 60,
+      "input": {
+        "label": "Retention CSV",
+        "default": "samples/retention.csv"
+      }
+    },
+    {
+      "id": "outliers",
+      "label": "Rank videos against their channel",
+      "kind": "task",
+      "cmd": "./outliers.sh",
+      "description": "Finds videos that beat their own channel's median.",
+      "timeout": 60,
+      "input": {
+        "label": "Collected videos JSON",
+        "default": "samples/collected.json"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 17
 }
