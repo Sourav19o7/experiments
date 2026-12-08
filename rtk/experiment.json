@@ -1,0 +1,41 @@
+{
+  "title": "RTK (shorter command output)",
+  "repo": "rtk-ai/rtk",
+  "clone": "rtk",
+  "category": "cli",
+  "summary": "Shortens the output of shell commands before a coding agent reads it, so it spends fewer tokens.",
+  "status": "works",
+  "status_note": "The checksum-verified v1.3.0 release binary shortened real commands here (find 83%, test run 88%) and its Claude Code hook rewrote commands when fed a sample event. The Claude terminal action was not launched. Never run rtk init -g from this folder: that changes your global Claude config.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "demo",
+      "label": "Compare raw and shortened output",
+      "kind": "task",
+      "cmd": "./demo.sh",
+      "description": "Runs four commands with and without rtk and prints the byte counts.",
+      "timeout": 180,
+      "input": {
+        "label": "Folder to inspect",
+        "default": "../superpowers/superpowers"
+      }
+    },
+    {
+      "id": "install",
+      "label": "Reinstall binary (6 MB download)",
+      "kind": "task",
+      "cmd": "./install.sh",
+      "description": "Downloads the pinned release and verifies its SHA-256.",
+      "timeout": 180
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the rtk hook",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 22
+}
