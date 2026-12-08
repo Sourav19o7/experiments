@@ -1,0 +1,46 @@
+{
+  "title": "Awesome DESIGN.md",
+  "repo": "VoltAgent/awesome-design-md",
+  "clone": "awesome-design-md",
+  "category": "catalogue",
+  "summary": "134 DESIGN.md style guides modelled on well-known sites, to hand to an agent when building a UI.",
+  "status": "works",
+  "status_note": "Search, copy-out and the local preview ran against all 134 files. They are third-party interpretations, not official brand guides, and 10 lack token metadata so their preview shows colours only.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "preview",
+      "label": "Browse the designs",
+      "kind": "service",
+      "cmd": "./serve.sh",
+      "url": "http://127.0.0.1:8795"
+    },
+    {
+      "id": "search",
+      "label": "Search designs",
+      "kind": "task",
+      "cmd": "./search.sh",
+      "timeout": 60,
+      "description": "Matches name, description and fonts.",
+      "input": {
+        "label": "Words",
+        "default": "dark"
+      }
+    },
+    {
+      "id": "copy",
+      "label": "Get a DESIGN.md",
+      "kind": "task",
+      "cmd": "./copy.sh",
+      "timeout": 30,
+      "description": "Copies one design into out/ ready to drop into a project.",
+      "input": {
+        "label": "Design name",
+        "default": "stripe"
+      }
+    }
+  ],
+  "rank": 31
+}
