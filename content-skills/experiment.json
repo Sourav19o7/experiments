@@ -10,7 +10,24 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "hooks", "label": "Draft six hooks (local model)", "kind": "task", "cmd": "./hooks.sh", "description": "Runs the viral-hooks skill on qwen3.5:4b through Ollama. Free, nothing leaves this Mac.", "timeout": 600, "input": {"label": "Video topic", "default": "a $39 reusable cold-brew maker"}},
-    {"id": "claude", "label": "Open Claude with the skills", "kind": "terminal", "cmd": "./claude.sh"}
-  ]
+    {
+      "id": "hooks",
+      "label": "Draft six hooks (local model)",
+      "kind": "task",
+      "cmd": "./hooks.sh",
+      "description": "Runs the viral-hooks skill on qwen3.5:4b through Ollama. Free, nothing leaves this Mac.",
+      "timeout": 600,
+      "input": {
+        "label": "Video topic",
+        "default": "a $39 reusable cold-brew maker"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 18
 }
