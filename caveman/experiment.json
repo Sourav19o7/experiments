@@ -1,0 +1,45 @@
+{
+  "title": "Caveman (terse replies)",
+  "repo": "JuliusBrussee/caveman",
+  "clone": "caveman",
+  "category": "skill",
+  "summary": "Skills that make a coding agent answer in few words, plus a small text compressor for tool descriptions.",
+  "status": "partial",
+  "status_note": "The skill and the compressor ran here: 68 output tokens against 71 for plain 'Answer concisely' and 935 with no instruction (one run, local model), and 3% off a Markdown file. The full installer (proxy, hooks, model routing, cloud) was not run because it rewrites your agent configs.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "compare",
+      "label": "Compare replies (local model)",
+      "kind": "task",
+      "cmd": "./compare.sh",
+      "description": "Same question with no instruction, 'Answer concisely', and the caveman skill.",
+      "timeout": 600,
+      "input": {
+        "label": "Question",
+        "default": "Why does my React component re-render every time its parent renders?"
+      }
+    },
+    {
+      "id": "shrink",
+      "label": "Shrink a text file",
+      "kind": "task",
+      "cmd": "./shrink.sh",
+      "description": "Runs the repo's rule-based compressor, no model. Writes out/shrunk.md.",
+      "timeout": 60,
+      "input": {
+        "label": "File path",
+        "default": "../dashboard/CONTRACT.md"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 26
+}
