@@ -10,8 +10,33 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "trial", "label": "Run a student trial (local model)", "kind": "task", "cmd": "./trial.sh", "description": "About 2 minutes. A 4B model follows the sample skill; report in out/run/report.html. A small model can fail some runs.", "timeout": 480},
-    {"id": "summarize", "label": "Summarize a session log", "kind": "task", "cmd": "./summarize.sh", "description": "Turns a Claude Code or Codex .jsonl log into the reference summary.", "timeout": 60, "input": {"label": "Log file path", "default": "samples/reference-session.jsonl"}},
-    {"id": "claude", "label": "Open Claude with the skill", "kind": "terminal", "cmd": "./claude.sh", "description": "Uses your own Claude login. Student adapters for other harnesses run with approvals off; the pi one here is sandboxed."}
-  ]
+    {
+      "id": "trial",
+      "label": "Run a student trial (local model)",
+      "kind": "task",
+      "cmd": "./trial.sh",
+      "description": "About 2 minutes. A 4B model follows the sample skill; report in out/run/report.html. A small model can fail some runs.",
+      "timeout": 480
+    },
+    {
+      "id": "summarize",
+      "label": "Summarize a session log",
+      "kind": "task",
+      "cmd": "./summarize.sh",
+      "description": "Turns a Claude Code or Codex .jsonl log into the reference summary.",
+      "timeout": 60,
+      "input": {
+        "label": "Log file path",
+        "default": "samples/reference-session.jsonl"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skill",
+      "kind": "terminal",
+      "cmd": "./claude.sh",
+      "description": "Uses your own Claude login. Student adapters for other harnesses run with approvals off; the pi one here is sandboxed."
+    }
+  ],
+  "rank": 3
 }
