@@ -1,0 +1,39 @@
+{
+  "title": "User Interface Wiki",
+  "repo": "raphaelsalaja/userinterface-wiki",
+  "clone": "userinterface-wiki",
+  "category": "catalogue",
+  "summary": "Articles and 152 review rules on UI animation, sound, typography and UX, usable as an agent skill.",
+  "status": "partial",
+  "status_note": "Search and a local text preview of every article and rule work. The upstream Next.js site with its interactive demos was not built, to save memory; the Claude action was not launched.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "preview",
+      "label": "Read the wiki",
+      "kind": "service",
+      "cmd": "./serve.sh",
+      "url": "http://127.0.0.1:8796"
+    },
+    {
+      "id": "search",
+      "label": "Search rules and articles",
+      "kind": "task",
+      "cmd": "./search.sh",
+      "timeout": 60,
+      "input": {
+        "label": "Words",
+        "default": "exit animation"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skill",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 30
+}
