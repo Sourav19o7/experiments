@@ -1,0 +1,52 @@
+{
+  "title": "Graphify (codebase map)",
+  "repo": "Graphify-Labs/graphify",
+  "clone": "graphify",
+  "category": "cli",
+  "summary": "Turns a code folder into a searchable map of which functions call and import which, so you or an agent can ask how things connect.",
+  "status": "works",
+  "status_note": "Mapped dashboard/ (62 nodes, 163 edges) with the local parser only, answered explain and path queries, and served the interactive graph. Docs and images need a model and were skipped; the Claude terminal action was not launched.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "map",
+      "label": "Map a code folder",
+      "kind": "task",
+      "cmd": "./map.sh",
+      "description": "Parses the code locally (no model, nothing leaves this Mac) and prints the most connected functions.",
+      "timeout": 300,
+      "input": {
+        "label": "Folder to map",
+        "default": "../dashboard"
+      }
+    },
+    {
+      "id": "ask",
+      "label": "Ask the map",
+      "kind": "task",
+      "cmd": "./ask.sh",
+      "description": "Type a function name to explain it, or 'A -> B' for the path between two.",
+      "timeout": 60,
+      "input": {
+        "label": "Symbol, or A -> B",
+        "default": "route -> kill_group"
+      }
+    },
+    {
+      "id": "view",
+      "label": "View the graph",
+      "kind": "service",
+      "cmd": "./view.sh",
+      "url": "http://127.0.0.1:8780/graph.html"
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with graphify",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 20
+}
