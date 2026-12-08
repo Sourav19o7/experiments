@@ -1,0 +1,64 @@
+{
+  "title": "Diagram Design",
+  "repo": "cathrynlavery/diagram-design",
+  "clone": "diagram-design",
+  "category": "skill",
+  "summary": "A skill that has your agent draw diagrams as a single HTML and SVG file in your brand style, with PNG export and Mermaid or draw.io import.",
+  "status": "works",
+  "status_note": "Gallery, PNG export, Mermaid import parsing and the diagram checker all ran locally. Drawing a new diagram needs an agent such as Claude, which was not launched; pages load fonts from Google Fonts.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "gallery",
+      "label": "Browse the example gallery",
+      "kind": "service",
+      "cmd": "./gallery.sh",
+      "url": "http://127.0.0.1:8793"
+    },
+    {
+      "id": "export",
+      "label": "Export a diagram to PNG",
+      "kind": "task",
+      "cmd": "./export.sh",
+      "description": "Renders an example (or your own HTML diagram) to out/.",
+      "timeout": 180,
+      "input": {
+        "label": "Example name or HTML path",
+        "default": "sequence"
+      }
+    },
+    {
+      "id": "import",
+      "label": "Read a Mermaid or draw.io file",
+      "kind": "task",
+      "cmd": "./import.sh",
+      "description": "Parses the source diagram into the digest the skill redraws from.",
+      "timeout": 60,
+      "input": {
+        "label": "File path (.mmd, .drawio, .excalidraw, .puml)",
+        "default": "diagram-design/scripts/fixtures/sample-flowchart.mmd"
+      }
+    },
+    {
+      "id": "verify",
+      "label": "Check diagram files",
+      "kind": "task",
+      "cmd": "./verify.sh",
+      "description": "Runs the skill's own layout and self checks.",
+      "timeout": 120,
+      "input": {
+        "label": "Path or glob",
+        "default": "diagram-design/skills/diagram-design/assets/example-architecture*.html"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skill",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 21
+}
