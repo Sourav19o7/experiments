@@ -1,0 +1,51 @@
+{
+  "title": "claude-mem (memory across sessions)",
+  "repo": "thedotmack/claude-mem",
+  "clone": "claude-mem",
+  "category": "app",
+  "summary": "Takes notes while a coding agent works and gives the next session a short index of what happened.",
+  "status": "works",
+  "status_note": "With a local model a made-up edit became a stored memory, showed up in search and in the next session's context, and the viewer ran. It runs sealed off from your real history, logins and telemetry; the Claude action was not launched, and the local model takes about a minute per recorded step.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "record",
+      "label": "Record a memory (local model)",
+      "kind": "task",
+      "cmd": "./record.sh",
+      "description": "Feeds one made-up agent edit through claude-mem and shows the memory and what a new session would see.",
+      "timeout": 600,
+      "input": {
+        "label": "A change to remember (use a new one each time)",
+        "default": "Changed cart totals to integer paise and round the 18 percent tax half up, because floats gave wrong totals"
+      }
+    },
+    {
+      "id": "search",
+      "label": "Search memories",
+      "kind": "task",
+      "cmd": "./search.sh",
+      "timeout": 120,
+      "input": {
+        "label": "Search words",
+        "default": "paise"
+      }
+    },
+    {
+      "id": "start",
+      "label": "Start the memory viewer",
+      "kind": "service",
+      "cmd": "./start.sh",
+      "url": "http://127.0.0.1:8782"
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with memory",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 27
+}
