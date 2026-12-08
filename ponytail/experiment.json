@@ -1,0 +1,52 @@
+{
+  "title": "Ponytail (write less code)",
+  "repo": "DietrichGebert/ponytail",
+  "clone": "ponytail",
+  "category": "skill",
+  "summary": "A skill that pushes your coding agent towards the smallest change that solves the task.",
+  "status": "works",
+  "status_note": "On the local model one CSV task came out at 6 code lines with the skill against 18 without (one run each, not a benchmark), and the repo's 148 tests passed. Only the skills are linked: its hooks and cost band write to ~/.claude and ~/.config, so they are left off, and the Claude action was not launched.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "compare",
+      "label": "Compare with and without (local model)",
+      "kind": "task",
+      "cmd": "./compare.sh",
+      "description": "Same coding task twice on qwen3.5:4b, counted with the repo's own line counter.",
+      "timeout": 600,
+      "input": {
+        "label": "Coding task",
+        "default": "Write the Python code to sum the amount column of sales.csv."
+      }
+    },
+    {
+      "id": "map",
+      "label": "Show reusable functions",
+      "kind": "task",
+      "cmd": "./map.sh",
+      "description": "Ponytail's codebase map: what already exists in a folder, no model needed.",
+      "timeout": 60,
+      "input": {
+        "label": "Folder",
+        "default": "../dashboard"
+      }
+    },
+    {
+      "id": "test",
+      "label": "Run its tests",
+      "kind": "task",
+      "cmd": "./test.sh",
+      "timeout": 300
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 25
+}
