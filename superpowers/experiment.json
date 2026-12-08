@@ -1,0 +1,31 @@
+{
+  "title": "Superpowers (plan-first skills)",
+  "repo": "obra/superpowers",
+  "clone": "superpowers",
+  "category": "skill",
+  "summary": "Skills that make a coding agent design, plan and test before it writes code.",
+  "status": "works",
+  "status_note": "You already have this plugin installed in Claude Code, so nothing was installed or changed. Its model-free tests passed (29 files; two skipped for missing graphviz and yq); the tests that call a model were not run.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "inside",
+      "label": "Show what is inside",
+      "kind": "task",
+      "cmd": "./inside.sh",
+      "description": "Lists every skill, the hook's injected text size and your installed version.",
+      "timeout": 60
+    },
+    {
+      "id": "test",
+      "label": "Run the model-free tests",
+      "kind": "task",
+      "cmd": "./test.sh",
+      "description": "Runs on a throwaway copy with a throwaway HOME.",
+      "timeout": 600
+    }
+  ],
+  "rank": 24
+}
