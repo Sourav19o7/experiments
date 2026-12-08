@@ -10,7 +10,22 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "tools", "label": "Start server and list tools", "kind": "task", "cmd": "./tools.sh", "description": "Lists the 7 tools and shows what connecting returns on macOS.", "timeout": 90},
-    {"id": "web", "label": "Open web panel", "kind": "service", "cmd": "./web.sh", "url": "http://127.0.0.1:8761/", "description": "The project's own panel. It stays disconnected on macOS."}
-  ]
+    {
+      "id": "tools",
+      "label": "Start server and list tools",
+      "kind": "task",
+      "cmd": "./tools.sh",
+      "description": "Lists the 7 tools and shows what connecting returns on macOS.",
+      "timeout": 90
+    },
+    {
+      "id": "web",
+      "label": "Open web panel",
+      "kind": "service",
+      "cmd": "./web.sh",
+      "url": "http://127.0.0.1:8761/",
+      "description": "The project's own panel. It stays disconnected on macOS."
+    }
+  ],
+  "rank": 16
 }
