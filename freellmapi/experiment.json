@@ -8,17 +8,85 @@
   "status_note": "Verified: server and UI serve on :8740 and a chat completion ran through the local Ollama qwen3.5:4b with no key. Create the local dashboard account on first visit, then paste provider keys on its Keys page (or put the variables below in freellmapi/.env and restart). It also switches on 7 anonymous third-party providers by itself, so a request for model 'auto' can leave this Mac; turn them off on the Keys page if unwanted.",
   "checked": "2026-12-08",
   "keys": [
-    {"env": "GOOGLE_API_KEY", "label": "Google AI Studio", "signup_url": "https://aistudio.google.com/apikey", "cost": "free tier; no-card unverified; free-tier content is used to improve Google products", "required": false, "unlocks": "Gemini and Gemma models"},
-    {"env": "GROQ_API_KEY", "label": "Groq", "signup_url": "https://console.groq.com/keys", "cost": "free plan; no-card unverified", "required": false, "unlocks": "fast open-weight models and speech"},
-    {"env": "OPENROUTER_API_KEY", "label": "OpenRouter", "signup_url": "https://openrouter.ai/keys", "cost": "free ':free' models without buying credits, 20 req/min and 50/day", "required": false, "unlocks": "OpenRouter free model pool"},
-    {"env": "MISTRAL_API_KEY", "label": "Mistral", "signup_url": "https://console.mistral.ai/api-keys/", "cost": "free Experiment plan, phone check, may train on requests; unverified", "required": false, "unlocks": "Mistral models"},
-    {"env": "NVIDIA_API_KEY", "label": "NVIDIA NIM", "signup_url": "https://build.nvidia.com/settings/api-keys", "cost": "free developer access; unverified", "required": false, "unlocks": "NIM hosted models"},
-    {"env": "COHERE_API_KEY", "label": "Cohere", "signup_url": "https://dashboard.cohere.com/api-keys", "cost": "free trial key, 1000 calls/month; no-card unverified", "required": false, "unlocks": "Command models, embeddings, rerank"}
+    {
+      "env": "GOOGLE_API_KEY",
+      "label": "Google AI Studio",
+      "signup_url": "https://aistudio.google.com/apikey",
+      "cost": "free tier; no-card unverified; free-tier content is used to improve Google products",
+      "required": false,
+      "unlocks": "Gemini and Gemma models"
+    },
+    {
+      "env": "GROQ_API_KEY",
+      "label": "Groq",
+      "signup_url": "https://console.groq.com/keys",
+      "cost": "free plan; no-card unverified",
+      "required": false,
+      "unlocks": "fast open-weight models and speech"
+    },
+    {
+      "env": "OPENROUTER_API_KEY",
+      "label": "OpenRouter",
+      "signup_url": "https://openrouter.ai/keys",
+      "cost": "free ':free' models without buying credits, 20 req/min and 50/day",
+      "required": false,
+      "unlocks": "OpenRouter free model pool"
+    },
+    {
+      "env": "MISTRAL_API_KEY",
+      "label": "Mistral",
+      "signup_url": "https://console.mistral.ai/api-keys/",
+      "cost": "free Experiment plan, phone check, may train on requests; unverified",
+      "required": false,
+      "unlocks": "Mistral models"
+    },
+    {
+      "env": "NVIDIA_API_KEY",
+      "label": "NVIDIA NIM",
+      "signup_url": "https://build.nvidia.com/settings/api-keys",
+      "cost": "free developer access; unverified",
+      "required": false,
+      "unlocks": "NIM hosted models"
+    },
+    {
+      "env": "COHERE_API_KEY",
+      "label": "Cohere",
+      "signup_url": "https://dashboard.cohere.com/api-keys",
+      "cost": "free trial key, 1000 calls/month; no-card unverified",
+      "required": false,
+      "unlocks": "Command models, embeddings, rerank"
+    }
   ],
   "check": "./check.sh",
   "actions": [
-    {"id": "start", "label": "Start server and UI", "kind": "service", "cmd": "./start.sh", "url": "http://127.0.0.1:8740", "description": "Runs the router and dashboard on :8740."},
-    {"id": "demo", "label": "Chat through the router (local Ollama)", "kind": "task", "cmd": "./demo.sh", "timeout": 300, "description": "Sends your prompt to /v1/chat/completions, pinned to qwen3.5:4b.", "input": {"label": "Prompt", "default": "Say in one sentence what an API gateway does."}},
-    {"id": "install", "label": "Install / rebuild (about 250 MB download)", "kind": "task", "cmd": "./install.sh", "timeout": 900, "description": "Local Node 24, npm ci and build."}
-  ]
+    {
+      "id": "start",
+      "label": "Start server and UI",
+      "kind": "service",
+      "cmd": "./start.sh",
+      "url": "http://127.0.0.1:8740",
+      "description": "Runs the router and dashboard on :8740."
+    },
+    {
+      "id": "demo",
+      "label": "Chat through the router (local Ollama)",
+      "kind": "task",
+      "cmd": "./demo.sh",
+      "timeout": 300,
+      "description": "Sends your prompt to /v1/chat/completions, pinned to qwen3.5:4b.",
+      "input": {
+        "label": "Prompt",
+        "default": "Say in one sentence what an API gateway does."
+      }
+    },
+    {
+      "id": "install",
+      "label": "Install / rebuild (about 250 MB download)",
+      "kind": "task",
+      "cmd": "./install.sh",
+      "timeout": 900,
+      "description": "Local Node 24, npm ci and build."
+    }
+  ],
+  "rank": 2
 }
