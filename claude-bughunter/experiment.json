@@ -1,0 +1,63 @@
+{
+  "title": "Claude BugHunter",
+  "repo": "elementalsouls/Claude-BugHunter",
+  "clone": "Claude-BugHunter",
+  "category": "skill",
+  "summary": "85 bug-hunting and red-team skills plus a command-line triage and reporting tool.",
+  "status": "works",
+  "status_note": "For systems you own or are authorised to test only. The upstream tests, a mock engagement, triage/report and secret scanning ran in a loopback-only sandbox against a local practice app; live recon, hunting and the Claude session were not run.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "demo",
+      "label": "Offline demo",
+      "kind": "task",
+      "cmd": "./demo.sh",
+      "timeout": 120,
+      "description": "Practice app on 127.0.0.1, URL classify, secret scan, triage gate and report draft. Outside network blocked."
+    },
+    {
+      "id": "mock",
+      "label": "Mock engagement run",
+      "kind": "task",
+      "cmd": "./mock.sh",
+      "timeout": 120,
+      "description": "Upstream engine with canned results, showing scope, ranking, verification and report. No requests."
+    },
+    {
+      "id": "classify",
+      "label": "Which skills fit this URL",
+      "kind": "task",
+      "cmd": "./classify.sh",
+      "timeout": 60,
+      "description": "Pattern match only; the URL is never requested.",
+      "input": {
+        "label": "URL",
+        "default": "http://127.0.0.1:8790/oauth/authorize?redirect_uri=x"
+      }
+    },
+    {
+      "id": "target",
+      "label": "Start the practice app",
+      "kind": "service",
+      "cmd": "./target.sh",
+      "url": "http://127.0.0.1:8790"
+    },
+    {
+      "id": "tests",
+      "label": "Run upstream tests",
+      "kind": "task",
+      "cmd": "./tests.sh",
+      "timeout": 300
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills (authorised testing only)",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 34
+}
