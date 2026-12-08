@@ -8,14 +8,71 @@
   "status_note": "The full offline replay (entry, exit, simulator, sizing, risk, ticket) and live Yahoo scan, entry check and headlines ran; 315 upstream tests pass. SEC filing tools were not run live. The Claude action uses your own Claude login and was not launched; no broker is connected and nothing can place an order.",
   "checked": "2026-12-08",
   "keys": [
-    {"env": "SEC_USER_AGENT", "label": "SEC identity (your name and email, not a key)", "signup_url": "https://www.sec.gov/os/accessing-edgar-data", "cost": "free, no account", "required": false, "unlocks": "SEC filings and earnings inside the Claude session; the value is sent to sec.gov with each request. Quote it in .env, e.g. \"Your Name you@example.com\"."}
+    {
+      "env": "SEC_USER_AGENT",
+      "label": "SEC identity (your name and email, not a key)",
+      "signup_url": "https://www.sec.gov/os/accessing-edgar-data",
+      "cost": "free, no account",
+      "required": false,
+      "unlocks": "SEC filings and earnings inside the Claude session; the value is sent to sec.gov with each request. Quote it in .env, e.g. \"Your Name you@example.com\"."
+    }
   ],
   "check": "./check.sh",
   "actions": [
-    {"id": "replay", "label": "Replay a TSLA trade 10,000 times", "kind": "task", "cmd": "./replay.sh", "description": "Recorded bars: entry signal, stop and target, simulator with chart, position size, risk check and ticket. Offline, places nothing.", "timeout": 180, "input": {"label": "Max loss per trade in dollars", "default": "50"}},
-    {"id": "scan", "label": "Scan charts for setups", "kind": "task", "cmd": "./scan.sh", "description": "Live daily-close scan from Yahoo Finance.", "timeout": 180, "input": {"label": "Tickers, comma separated", "default": "TSLA,NVDA,AAPL,AMD,AMZN,META,MSFT,GOOGL,NFLX,PLTR"}},
-    {"id": "entry", "label": "Check an opening-range breakout", "kind": "task", "cmd": "./entry.sh", "description": "Live 5-minute bars; reports the last session when the market is closed.", "timeout": 120, "input": {"label": "Ticker", "default": "TSLA"}},
-    {"id": "news", "label": "Headlines and today's move", "kind": "task", "cmd": "./news.sh", "description": "Live 24h headlines from Yahoo Finance.", "timeout": 120, "input": {"label": "Tickers", "default": "TSLA"}},
-    {"id": "claude", "label": "Open Claude with the skills", "kind": "terminal", "cmd": "./claude.sh"}
-  ]
+    {
+      "id": "replay",
+      "label": "Replay a TSLA trade 10,000 times",
+      "kind": "task",
+      "cmd": "./replay.sh",
+      "description": "Recorded bars: entry signal, stop and target, simulator with chart, position size, risk check and ticket. Offline, places nothing.",
+      "timeout": 180,
+      "input": {
+        "label": "Max loss per trade in dollars",
+        "default": "50"
+      }
+    },
+    {
+      "id": "scan",
+      "label": "Scan charts for setups",
+      "kind": "task",
+      "cmd": "./scan.sh",
+      "description": "Live daily-close scan from Yahoo Finance.",
+      "timeout": 180,
+      "input": {
+        "label": "Tickers, comma separated",
+        "default": "TSLA,NVDA,AAPL,AMD,AMZN,META,MSFT,GOOGL,NFLX,PLTR"
+      }
+    },
+    {
+      "id": "entry",
+      "label": "Check an opening-range breakout",
+      "kind": "task",
+      "cmd": "./entry.sh",
+      "description": "Live 5-minute bars; reports the last session when the market is closed.",
+      "timeout": 120,
+      "input": {
+        "label": "Ticker",
+        "default": "TSLA"
+      }
+    },
+    {
+      "id": "news",
+      "label": "Headlines and today's move",
+      "kind": "task",
+      "cmd": "./news.sh",
+      "description": "Live 24h headlines from Yahoo Finance.",
+      "timeout": 120,
+      "input": {
+        "label": "Tickers",
+        "default": "TSLA"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 4
 }
