@@ -1,0 +1,52 @@
+{
+  "title": "Founder skill pack",
+  "repo": "Jakeschincariol/founder-skill",
+  "clone": "founder-skill",
+  "category": "skill",
+  "summary": "Eleven skills that stress-test a business idea: board review, simulated buyer panel, unit economics, pricing and a business plan.",
+  "status": "works",
+  "status_note": "The 29 upstream tests pass and the four Python tools ran end to end on the example cafe, with the local model playing the buyers. The agent skills themselves (board, competitor research and the rest) need Claude and were not launched.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "panel",
+      "label": "Run a buyer panel (local model)",
+      "kind": "task",
+      "cmd": "./panel.sh",
+      "description": "Simulated buyers for the example cafe, then price range and plan verdict. About 3 minutes for 12.",
+      "timeout": 1800,
+      "input": {
+        "label": "Number of buyers (4-30)",
+        "default": "12"
+      }
+    },
+    {
+      "id": "cfo",
+      "label": "Unit economics at a price",
+      "kind": "task",
+      "cmd": "./cfo.sh",
+      "description": "Break-even, margin and year 1 for the example cafe.",
+      "timeout": 60,
+      "input": {
+        "label": "Price per cup",
+        "default": "6.50"
+      }
+    },
+    {
+      "id": "tests",
+      "label": "Run upstream tests",
+      "kind": "task",
+      "cmd": "./tests.sh",
+      "timeout": 120
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 29
+}
