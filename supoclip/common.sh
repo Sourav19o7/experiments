@@ -7,3 +7,4 @@ dc() {
   docker-compose -p supoclip-exp --project-directory "$PWD/supoclip" --env-file compose.env --env-file secrets.env \
     -f supoclip/docker-compose.yml -f compose.override.yml "$@"
 }
+if [ -n "$GOOGLE_API_KEY" ] && [ -z "$LLM" ]; then export LLM=google-gla:gemini-3-flash-preview; fi

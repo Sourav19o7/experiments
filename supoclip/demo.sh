@@ -19,4 +19,5 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
-dc run --rm -T --quiet-pull -v "$PWD/out:/demo" -v "$PWD/clip_demo.py:/app/clip_demo.py:ro" worker .venv/bin/python clip_demo.py
+dc up -d --no-build --wait postgres redis >/dev/null 2>&1 || { echo "could not start postgres and redis"; exit 1; }
+dc run --rm --no-deps -T -v "$PWD/out:/demo" -v "$PWD/clip_demo.py:/app/clip_demo.py:ro" worker .venv/bin/python clip_demo.py

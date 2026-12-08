@@ -5,15 +5,49 @@
   "category": "app",
   "summary": "Cuts a long video into captioned vertical shorts, picking the moments with an LLM.",
   "status": "partial",
-  "status_note": "PENDING",
+  "status_note": "Verified free and offline from any AI service: a generated sample became a captioned 1080x1920 clip using local Whisper and Ollama (a 4B model; one run took about 3 minutes, the first about 8), and the web app and API answered on :8750/:8751. Not tested: signing up and uploading in the browser, or YouTube links. The AI editor and agent chat need a paid Anthropic key.",
   "checked": "2026-12-08",
   "keys": [
-    {"env": "GOOGLE_API_KEY", "label": "Google AI Studio", "signup_url": "https://aistudio.google.com/apikey", "cost": "free tier; no-card unverified; free-tier content is used to improve Google products", "required": false, "unlocks": "Gemini for clip selection: also set LLM=google-gla:<model> in supoclip/.env"}
+    {
+      "env": "GOOGLE_API_KEY",
+      "label": "Google AI Studio",
+      "signup_url": "https://aistudio.google.com/apikey",
+      "cost": "free tier; no-card unverified; free-tier content is used to improve Google products",
+      "required": false,
+      "unlocks": "Gemini instead of the local model for clip selection (transcripts are then sent to Google)"
+    }
   ],
   "check": "./check.sh",
   "actions": [
-    {"id": "demo", "label": "Make shorts from a video", "kind": "task", "cmd": "./demo.sh", "timeout": 1800, "description": "Local Whisper and Ollama; clips land in out/clips. Empty input uses a generated sample.", "input": {"label": "Video file path (optional)", "default": ""}},
-    {"id": "start", "label": "Start web app", "kind": "service", "cmd": "./start.sh", "stop_cmd": "./stop.sh", "url": "http://localhost:8750", "description": "UI on :8750, API on :8751. Create a local account on first visit."},
-    {"id": "install", "label": "Build images (about 1.5 GB download)", "kind": "task", "cmd": "./install.sh", "timeout": 3600, "description": "Builds backend, worker and web images with Docker."}
-  ]
+    {
+      "id": "demo",
+      "label": "Make shorts from a video",
+      "kind": "task",
+      "cmd": "./demo.sh",
+      "timeout": 1800,
+      "description": "Local Whisper and Ollama; clips land in out/clips. Empty input uses a generated sample.",
+      "input": {
+        "label": "Video file path (optional)",
+        "default": ""
+      }
+    },
+    {
+      "id": "start",
+      "label": "Start web app",
+      "kind": "service",
+      "cmd": "./start.sh",
+      "stop_cmd": "./stop.sh",
+      "url": "http://localhost:8750",
+      "description": "UI on :8750, API on :8751. Create a local account on first visit."
+    },
+    {
+      "id": "install",
+      "label": "Build images (about 1.5 GB download, 4.6 GB on disk)",
+      "kind": "task",
+      "cmd": "./install.sh",
+      "timeout": 3600,
+      "description": "Builds backend, worker and web images with Docker."
+    }
+  ],
+  "rank": 8
 }
