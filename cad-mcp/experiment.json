@@ -10,6 +10,14 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "tools", "label": "Start server and list tools", "kind": "task", "cmd": "./tools.sh", "description": "Lists the 35 tools and shows what a drawing call returns on macOS.", "timeout": 90}
-  ]
+    {
+      "id": "tools",
+      "label": "Start server and list tools",
+      "kind": "task",
+      "cmd": "./tools.sh",
+      "description": "Lists the 35 tools and shows what a drawing call returns on macOS.",
+      "timeout": 90
+    }
+  ],
+  "rank": 15
 }
