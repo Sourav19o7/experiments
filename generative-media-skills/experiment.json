@@ -1,0 +1,50 @@
+{
+  "title": "Generative Media Skills",
+  "repo": "SamurAIGPT/Generative-Media-Skills",
+  "clone": "Generative-Media-Skills",
+  "category": "skill",
+  "summary": "Agent skills and prompt recipes for making images, video and audio through the paid MuAPI service.",
+  "status": "partial",
+  "status_note": "Generation needs a paid MuAPI key (no free tier found), so nothing was generated and the muapi CLI was not installed. What works free: browsing the model catalogue and recipes, and a dry run showing the request a script would send.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "dryrun",
+      "label": "Dry-run the logo skill",
+      "kind": "task",
+      "cmd": "./dryrun.sh",
+      "timeout": 60,
+      "description": "Shows the expert prompt and API request. Network is blocked.",
+      "input": {
+        "label": "Logo idea",
+        "default": "a fox made of two triangles"
+      }
+    },
+    {
+      "id": "models",
+      "label": "Search the model catalogue",
+      "kind": "task",
+      "cmd": "./models.sh",
+      "timeout": 60,
+      "input": {
+        "label": "Words",
+        "default": "text to video"
+      }
+    },
+    {
+      "id": "recipes",
+      "label": "Browse prompt recipes",
+      "kind": "task",
+      "cmd": "./recipes.sh",
+      "timeout": 60,
+      "description": "Search recipes, or enter an exact name to read it.",
+      "input": {
+        "label": "Words or recipe name",
+        "default": "logo"
+      }
+    }
+  ],
+  "rank": 35
+}
