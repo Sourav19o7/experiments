@@ -172,7 +172,7 @@ function actionCard(x, action) {
     await refresh(); await renderDetail();
   });
   const active = job && job.running;
-  const state = !job ? "" : active ? (job.kind === "service" ? (job.ready ? "ready" : "starting…") : `running ${job.seconds}s`)
+  const state = !job ? "" : active ? (job.kind === "service" ? (!job.url || job.ready ? "ready" : "starting…") : `running ${job.seconds}s`)
     : job.timed_out ? "timed out" : job.stopped ? "stopped" : job.exit === 0 ? `done in ${job.seconds}s` : `failed (exit ${job.exit})`;
   const log = el("pre", { id: "log-" + action.id, hidden: !openLog[x.name + "/" + action.id] });
   return el("div", { className: "card" },

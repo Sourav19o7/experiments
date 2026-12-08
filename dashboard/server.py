@@ -21,7 +21,7 @@ ROOT = HERE.parent
 STATE = HERE / "state"
 PORT = int(os.environ.get("DASHBOARD_PORT", "8700"))
 TOKEN = secrets.token_urlsafe(24)
-SECRET_ENV = re.compile(r"(_API_KEY|_AUTH_TOKEN|_SECRET|_SECRET_KEY|_ACCESS_TOKEN|_API_TOKEN)$")
+SECRET_ENV = re.compile(r"(_KEY|_TOKEN|_SECRET)$")
 ENV_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\r(?!\n)")
 EDITABLE_SUFFIXES = {".md", ".json", ".sh", ".yml", ".yaml", ".toml", ".txt", ".py", ".js", ".mjs", ".ts", ".tsx"}
@@ -120,15 +120,15 @@ def save_key(folder, name, value):
     value = value.strip()
     if "\n" in value or "'" in value:
         raise Refused("A key cannot contain quotes or line breaks")
-    keys = saved_keys(folder)
-    if value:
-        keys[name] = f"'{value}'"
-    else:
-        keys.pop(name, None)
     path = folder / ".env"
+    # Other lines are kept verbatim because some apps write their own settings into the same file.
+    lines = path.read_text().splitlines() if path.is_file() else []
+    lines = [line for line in lines if line.partition("=")[0] != name]
+    if value:
+        lines.append(f"{name}='{value}'")
     handle = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(handle, "w") as out:
-        out.writelines(f"{k}={v}\n" for k, v in keys.items())
+        out.writelines(f"{line}\n" for line in lines)
     os.chmod(path, 0o600)
 
 
@@ -296,6 +296,14 @@ def measure_sizes():
             sizes[name] = int(done.stdout.split()[0]) * 1024
 
 
+def from_notes(folder):
+    try:
+        found = re.search(r"^## What it is\s*\n+(.+)$", (folder / "NOTES.md").read_text(), re.M)
+        return found.group(1).strip() if found else ""
+    except OSError:
+        return ""
+
+
 def summary(name, folder, all_checks):
     manifest, error = manifest_of(folder)
     data = manifest or {}
@@ -307,7 +315,7 @@ def summary(name, folder, all_checks):
         "title": data.get("title") or name,
         "repo": data.get("repo"),
         "category": data.get("category", ""),
-        "summary": data.get("summary", ""),
+        "summary": data.get("summary") or from_notes(folder),
         "status": data.get("status", "not set up"),
         "status_note": error or data.get("status_note", ""),
         "checked": data.get("checked"),
