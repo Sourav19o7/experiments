@@ -10,8 +10,38 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "inspect", "label": "Inspect a program or file", "kind": "task", "cmd": "./inspect.sh", "timeout": 180, "description": "Deep-mode first look, no AI. Report saved to out/triage.md.", "input": {"label": "File path", "default": "/bin/echo"}},
-    {"id": "ask", "label": "Ask local AI about a program", "kind": "task", "cmd": "./ask.sh", "timeout": 600, "description": "qwen3.5 via Ollama calls the inspection tools and answers.", "input": {"label": "File path", "default": "/usr/bin/yes"}},
-    {"id": "install", "label": "Install CLI (28 MB)", "kind": "task", "cmd": "./install.sh", "timeout": 600, "description": "Checksummed release binary plus the Ollama backend."}
-  ]
+    {
+      "id": "inspect",
+      "label": "Inspect a program or file",
+      "kind": "task",
+      "cmd": "./inspect.sh",
+      "timeout": 180,
+      "description": "Deep-mode first look, no AI. Report saved to out/triage.md.",
+      "input": {
+        "label": "File path",
+        "default": "/bin/echo"
+      }
+    },
+    {
+      "id": "ask",
+      "label": "Ask local AI about a program",
+      "kind": "task",
+      "cmd": "./ask.sh",
+      "timeout": 600,
+      "description": "qwen3.5 via Ollama calls the inspection tools and answers.",
+      "input": {
+        "label": "File path",
+        "default": "/usr/bin/yes"
+      }
+    },
+    {
+      "id": "install",
+      "label": "Install CLI (28 MB)",
+      "kind": "task",
+      "cmd": "./install.sh",
+      "timeout": 600,
+      "description": "Checksummed release binary plus the Ollama backend."
+    }
+  ],
+  "rank": 6
 }
