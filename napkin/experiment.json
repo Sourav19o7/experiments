@@ -1,0 +1,41 @@
+{
+  "title": "Napkin",
+  "repo": "blader/napkin",
+  "clone": "napkin",
+  "category": "skill",
+  "summary": "Makes Claude keep a short per-project file of past mistakes and what to do instead, and read it every session.",
+  "status": "works",
+  "status_note": "The skill is a single prompt file; it is linked into a sample project, and a lesson was filed into the napkin format with the local model. Whether Claude improves over sessions was not tested.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "add",
+      "label": "Add a lesson (local model)",
+      "kind": "task",
+      "cmd": "./add.sh",
+      "description": "qwen3.5:4b turns a mistake into a runbook entry in the sample project's napkin.",
+      "timeout": 600,
+      "input": {
+        "label": "What went wrong",
+        "default": "I ran pip install into system Python instead of the project's uv venv"
+      }
+    },
+    {
+      "id": "show",
+      "label": "Show the napkin",
+      "kind": "task",
+      "cmd": "./show.sh",
+      "description": "Prints the sample project's .claude/napkin.md.",
+      "timeout": 30
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skill",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 32
+}
