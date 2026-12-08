@@ -10,11 +10,33 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "render", "label": "Render a title video", "kind": "task", "cmd": "./render.sh",
-     "description": "Renders video/index.html with your title to out/title.mp4.", "timeout": 600,
-     "input": {"label": "Title text", "default": "Made with HyperFrames on this Mac"}},
-    {"id": "preview", "label": "Start HyperFrames Studio", "kind": "service", "cmd": "./preview.sh", "url": "http://localhost:8715"},
-    {"id": "install", "label": "Reinstall package and browser (about 120 MB)", "kind": "task", "cmd": "./setup.sh",
-     "description": "npm ci in app/ plus the headless Chrome used for rendering.", "timeout": 900}
-  ]
+    {
+      "id": "render",
+      "label": "Render a title video",
+      "kind": "task",
+      "cmd": "./render.sh",
+      "description": "Renders video/index.html with your title to out/title.mp4.",
+      "timeout": 600,
+      "input": {
+        "label": "Title text",
+        "default": "Made with HyperFrames on this Mac"
+      }
+    },
+    {
+      "id": "preview",
+      "label": "Start HyperFrames Studio",
+      "kind": "service",
+      "cmd": "./preview.sh",
+      "url": "http://localhost:8715"
+    },
+    {
+      "id": "install",
+      "label": "Reinstall package and browser (about 120 MB)",
+      "kind": "task",
+      "cmd": "./setup.sh",
+      "description": "npm ci in app/ plus the headless Chrome used for rendering.",
+      "timeout": 900
+    }
+  ],
+  "rank": 12
 }
