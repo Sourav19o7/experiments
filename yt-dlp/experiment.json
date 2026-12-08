@@ -10,17 +10,54 @@
   "keys": [],
   "check": "./check.sh",
   "actions": [
-    {"id": "info", "label": "Show video details", "kind": "task", "cmd": "./info.sh",
-     "description": "Title, uploader, license and length, without downloading.", "timeout": 120,
-     "input": {"label": "Video URL (Creative Commons or public domain)", "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"}},
-    {"id": "clip", "label": "Download first 20 seconds", "kind": "task", "cmd": "./download.sh clip",
-     "description": "Saves a 480p MP4 clip to out/.", "timeout": 600,
-     "input": {"label": "Video URL (Creative Commons or public domain)", "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"}},
-    {"id": "video", "label": "Download full video (480p)", "kind": "task", "cmd": "./download.sh full",
-     "description": "Saves an MP4 to out/. The default film is about 60 MB.", "timeout": 3600,
-     "input": {"label": "Video URL (Creative Commons or public domain)", "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"}},
-    {"id": "audio", "label": "Download audio as MP3", "kind": "task", "cmd": "./download.sh audio",
-     "description": "Saves the soundtrack to out/.", "timeout": 3600,
-     "input": {"label": "Video URL (Creative Commons or public domain)", "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"}}
-  ]
+    {
+      "id": "info",
+      "label": "Show video details",
+      "kind": "task",
+      "cmd": "./info.sh",
+      "description": "Title, uploader, license and length, without downloading.",
+      "timeout": 120,
+      "input": {
+        "label": "Video URL (Creative Commons or public domain)",
+        "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      }
+    },
+    {
+      "id": "clip",
+      "label": "Download first 20 seconds",
+      "kind": "task",
+      "cmd": "./download.sh clip",
+      "description": "Saves a 480p MP4 clip to out/.",
+      "timeout": 600,
+      "input": {
+        "label": "Video URL (Creative Commons or public domain)",
+        "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      }
+    },
+    {
+      "id": "video",
+      "label": "Download full video (480p)",
+      "kind": "task",
+      "cmd": "./download.sh full",
+      "description": "Saves an MP4 to out/. The default film is about 60 MB.",
+      "timeout": 3600,
+      "input": {
+        "label": "Video URL (Creative Commons or public domain)",
+        "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      }
+    },
+    {
+      "id": "audio",
+      "label": "Download audio as MP3",
+      "kind": "task",
+      "cmd": "./download.sh audio",
+      "description": "Saves the soundtrack to out/.",
+      "timeout": 3600,
+      "input": {
+        "label": "Video URL (Creative Commons or public domain)",
+        "default": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      }
+    }
+  ],
+  "rank": 13
 }
