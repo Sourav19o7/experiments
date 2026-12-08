@@ -1,0 +1,52 @@
+{
+  "title": "CLI-Anything",
+  "repo": "HKUDS/CLI-Anything",
+  "clone": "CLI-Anything",
+  "category": "cli",
+  "summary": "Command-line wrappers that let an agent drive desktop software, plus a command for building new ones.",
+  "status": "partial",
+  "status_note": "The draw.io wrapper built a flowchart file, the Ollama wrapper listed local models and the hub search worked. Most wrappers need their desktop app (Blender, GIMP, draw.io export and so on), which is not installed, and /cli-anything harness generation was not run.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "diagram",
+      "label": "Build a draw.io flowchart",
+      "kind": "task",
+      "cmd": "./diagram.sh",
+      "description": "Drives the draw.io wrapper step by step and writes out/flow.drawio.",
+      "timeout": 120,
+      "input": {
+        "label": "Steps, comma separated",
+        "default": "Idea, Draft, Review, Ship"
+      }
+    },
+    {
+      "id": "search",
+      "label": "Search the CLI hub",
+      "kind": "task",
+      "cmd": "./search.sh",
+      "description": "Searches the published catalogue with analytics off; installs nothing.",
+      "timeout": 60,
+      "input": {
+        "label": "Search words",
+        "default": "diagram"
+      }
+    },
+    {
+      "id": "models",
+      "label": "List local models via the Ollama wrapper",
+      "kind": "task",
+      "cmd": "./models.sh",
+      "timeout": 60
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with /cli-anything",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 33
+}
