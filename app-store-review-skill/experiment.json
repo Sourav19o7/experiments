@@ -1,0 +1,45 @@
+{
+  "title": "App Store review skill",
+  "repo": "safaiyeh/app-store-review-skill",
+  "clone": "app-store-review-skill",
+  "category": "skill",
+  "summary": "Checks an iOS or Mac app's code against Apple's App Store Review Guidelines before you submit.",
+  "status": "works",
+  "status_note": "Used once through an agent on a real iOS app; guideline search and a local-model review of a throwaway sample file also ran. The local review is a rough first pass whose section numbers can be wrong; the Claude action was not launched.",
+  "checked": "2026-12-08",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "search",
+      "label": "Search the guidelines",
+      "kind": "task",
+      "cmd": "./search.sh",
+      "description": "Shows the rule sections that mention your words.",
+      "timeout": 60,
+      "input": {
+        "label": "Words to look for",
+        "default": "account deletion"
+      }
+    },
+    {
+      "id": "review",
+      "label": "Review a file (local model)",
+      "kind": "task",
+      "cmd": "./review.sh",
+      "description": "qwen3.5:4b reads one source file against the skill's risk patterns. Stays on this Mac.",
+      "timeout": 600,
+      "input": {
+        "label": "Source file",
+        "default": "sample/SampleApp.swift"
+      }
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skill",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 23
+}
