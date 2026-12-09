@@ -47,6 +47,10 @@ cd "$(dirname "$0")" || exit 1
 
 Make them executable. Write outputs to `out/`. Put isolated environments beside the clone (`.venv`, `node_modules`) or in the clone only where the clone's `.gitignore` covers them. `git -C <clone> status` must stay clean.
 
+## Screenshots
+
+Put images of the experiment working in `<experiment>/shots/` (`.png`, `.jpg`, `.webp`). `cover.*` is the card image, the rest form the gallery on the experiment page. Capture the real tool: its web UI, or its output. Show no keys, personal data or third-party private content.
+
 ## Hard rules
 
 - No money: no paid APIs, no paid tiers, no card. Never use any API key already in the environment.
