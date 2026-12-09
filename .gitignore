@@ -15,6 +15,7 @@
 !/*/shots/*.jpg
 !/*/shots/*.png
 !/*/shots/*.webp
+!/docs/*.jpg
 !/*/experiment.json
 !/*/*.sh
 !/*/*.py

@@ -8,6 +8,14 @@ Double-click `Experiments.command` (or run `./Experiments.command`) to check, ru
 
 The board opens on a grid of experiment cards. Click a status count or a category chip to filter, press `/` to search, and open a card to run it. On a card, `←` and `→` (or `k` and `j`) step to the previous and next experiment and `Esc` goes back to the grid.
 
+![The dashboard home: status overview, category tabs and a card for every experiment](docs/dashboard-home.jpg)
+
+| List view | An experiment page |
+| --- | --- |
+| ![The same experiments as a compact list](docs/dashboard-list.jpg) | ![An experiment page with its cover screenshot, run actions and verified note](docs/dashboard-experiment.jpg) |
+
+Cards without a screenshot yet show a placeholder. Screenshots are added as each experiment is tried, in `<experiment>/shots/`.
+
 ## Layout
 
 ```
