@@ -20,6 +20,12 @@ Set up for the dashboard on 2026-12-08, see below.
 - `./search.sh` (`INPUT="<words>"`), `./copy.sh` (`INPUT=<name>`, writes `out/<name>/DESIGN.md`).
 - `./check.sh`: file count and one search.
 
+## Tried from the dashboard (2026-12-09)
+
+- Start on "Browse the designs" reached ready; the preview listed all 134 files with swatches and fonts, and a single design (claude) showed its colour tokens and type scale.
+- Stop ended the service cleanly and freed port 8795. The log ends in a `KeyboardInterrupt` traceback from the stop; it is harmless.
+- Screenshots: `shots/cover.jpg`, `shots/02-design-detail.jpg`.
+
 ## Findings (2026-12-08)
 
 - Markdown only, no install. Some upstream per-site READMEs just point to getdesign.md; the `DESIGN.md` files are in the clone.
