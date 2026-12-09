@@ -14,7 +14,7 @@ import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -29,6 +29,8 @@ OPENABLE_SUFFIXES = {
     ".mp4", ".mov", ".webm", ".mp3", ".wav", ".m4a", ".aiff", ".png", ".jpg", ".jpeg", ".gif", ".svg",
     ".pdf", ".txt", ".md", ".json", ".srt", ".vtt", ".csv", ".tsv", ".log", ".dxf",
 }
+
+IMAGE_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
 
 jobs = {}
 jobs_lock = threading.Lock()
@@ -324,6 +326,7 @@ def summary(name, folder, all_checks):
         "size": sizes.get(name),
         "check": all_checks.get(name),
         "has_check": bool(data.get("check")),
+        "shots": shots(folder),
         "keys": [{**k, "saved": k.get("env") in saved} for k in data.get("keys", [])],
         "actions": data.get("actions", []),
         "jobs": {a: job_view(j) for a, j in mine.items()},
@@ -340,6 +343,24 @@ def editable_files(folder):
              if p.is_file() and not p.is_symlink() and not p.name.startswith(".")
              and (p.suffix in EDITABLE_SUFFIXES or p.name in {"Modelfile", "Dockerfile"})]
     return sorted(files, key=lambda n: (n != "NOTES.md", n != "experiment.json", n))
+
+
+def shots(folder):
+    directory = folder / "shots"
+    if not directory.is_dir():
+        return []
+    found = [p.name for p in directory.iterdir()
+             if p.is_file() and not p.is_symlink() and p.suffix.lower() in IMAGE_TYPES and not p.name.startswith(".")]
+    return sorted(found, key=lambda n: (not n.startswith("cover."), n))
+
+
+def media_file(name, filename):
+    folder = folder_of(name)
+    directory = (folder / "shots").resolve()
+    path = (directory / filename).resolve()
+    if path.parent != directory or not path.is_file() or path.is_symlink() or path.suffix.lower() not in IMAGE_TYPES:
+        raise Refused("No such image", 404)
+    return path.read_bytes(), IMAGE_TYPES[path.suffix.lower()]
 
 
 def outputs(folder):
@@ -443,6 +464,12 @@ class Handler(BaseHTTPRequestHandler):
         if method == "GET" and not parts:
             page = (HERE / "index.html").read_text().replace("__TOKEN__", TOKEN)
             return self.send(200, page.encode(), "text/html; charset=utf-8")
+        if method == "GET" and len(parts) == 3 and parts[0] == "media":
+            try:
+                data, content_type = media_file(parts[1], unquote(parts[2]))
+            except Refused as error:
+                return self.send(error.code, {"error": str(error)})
+            return self.send(200, data, content_type)
         if not secrets.compare_digest(self.headers.get("X-Token", ""), TOKEN):
             return self.send(403, {"error": "Reload the page"})
         try:

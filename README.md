@@ -6,6 +6,8 @@ A sandbox for trying out GitHub repos and open source projects. Nothing here is 
 
 Double-click `Experiments.command` (or run `./Experiments.command`) to check, run, edit, delete and add keys for every experiment at http://127.0.0.1:8700. New experiments appear as "not set up" until they have an `experiment.json` (see `dashboard/CONTRACT.md`).
 
+The board opens on a grid of experiment cards. Click a status count or a category chip to filter, press `/` to search, and open a card to run it. On a card, `←` and `→` (or `k` and `j`) step to the previous and next experiment and `Esc` goes back to the grid.
+
 ## Layout
 
 ```

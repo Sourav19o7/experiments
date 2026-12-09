@@ -12,6 +12,9 @@
 !/dashboard/index.html
 !/dashboard/server.py
 !/*/NOTES.md
+!/*/shots/*.jpg
+!/*/shots/*.png
+!/*/shots/*.webp
 !/*/experiment.json
 !/*/*.sh
 !/*/*.py
