@@ -1,0 +1,29 @@
+{
+  "title": "Instagram agent skill",
+  "repo": "Jakeschincariol/instagram-agent-skill",
+  "clone": "instagram-agent-skill",
+  "category": "skill",
+  "summary": "Thirteen Claude skills for running an Instagram account: reel hooks and beat sheets, captions, carousels, a profile score, a weekly plan and a humanizer.",
+  "status": "works",
+  "status_note": "The five bundled Python tools ran on sample text: hook ranking, beat sheet, caption lint, humanizer (14.8 to 62.0) and swipe file. The skills that need Claude were linked but not launched.",
+  "checked": "2026-12-16",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "demo",
+      "label": "Run the five tools on samples",
+      "kind": "task",
+      "cmd": "./demo.sh",
+      "description": "Hook ranking, beat sheet, caption lint, humanizer and swipe file on the texts in samples/.",
+      "timeout": 60
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skills",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 36
+}

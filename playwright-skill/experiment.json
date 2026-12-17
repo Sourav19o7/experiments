@@ -1,0 +1,36 @@
+{
+  "title": "Playwright skill",
+  "repo": "lackeyjb/playwright-skill",
+  "clone": "playwright-skill",
+  "category": "skill",
+  "summary": "A Claude skill that writes and runs Playwright scripts for browser automation, with dev-server detection and helpers.",
+  "status": "partial",
+  "status_note": "The 12 upstream unit tests pass with the npm package installed locally. The browser smoke test needs Chromium (about 150 MB), which has not been downloaded yet.",
+  "checked": "2026-12-16",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {
+      "id": "tests",
+      "label": "Run upstream unit tests",
+      "kind": "task",
+      "cmd": "./tests.sh",
+      "timeout": 300
+    },
+    {
+      "id": "browser",
+      "label": "Download Chromium and run the smoke test",
+      "kind": "task",
+      "cmd": "./browser.sh",
+      "description": "Downloads Chromium (about 150 MB) on first run, then logs in on a local fixture page headless.",
+      "timeout": 900
+    },
+    {
+      "id": "claude",
+      "label": "Open Claude with the skill",
+      "kind": "terminal",
+      "cmd": "./claude.sh"
+    }
+  ],
+  "rank": 37
+}

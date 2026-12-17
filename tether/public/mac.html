@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tether</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+</head>
+<body class="mac">
+<canvas id="stage"></canvas>
+<ul class="devices" id="devices"></ul>
+<canvas class="sees" id="sees" width="320" height="180" hidden aria-label="What the webcam is tracking"></canvas>
+<section class="join" id="join">
+  <h1>Scan with your phone</h1>
+  <img id="qr" alt="QR code that opens Tether on your phone">
+  <p id="joinHelp">Same Wi-Fi as this Mac. Your phone will warn that the connection isn't private, because this Mac made its own certificate. Tap Show Details, then visit this website.</p>
+</section>
+<ul class="powers" id="powers" aria-label="Powers" hidden></ul>
+<p class="power" id="power" aria-live="polite"></p>
+<p class="notice" id="notice" role="status" hidden></p>
+<div class="controls">
+  <button id="camera" aria-pressed="false">Track with webcam</button>
+  <button id="body" aria-pressed="false">Mirror my body</button>
+  <button id="airpods" aria-pressed="false">Connect AirPods</button>
+  <button id="space" aria-pressed="true">Space</button>
+  <button id="guide" aria-pressed="true" hidden>Powers</button>
+  <button id="add" hidden>Add a phone</button>
+  <button id="full">Full screen</button>
+</div>
+<script type="module" src="mac.js"></script>
+</body>
+</html>

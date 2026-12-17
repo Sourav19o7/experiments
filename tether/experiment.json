@@ -1,0 +1,16 @@
+{
+  "title": "Tether",
+  "repo": null,
+  "clone": null,
+  "category": "app",
+  "summary": "A particle orb on the Mac that reaches out to your phones and AirPods, which show their own orb reaching back. It can also turn into a metal figure that mirrors your whole body in a space landscape, with moons to hit, grab and throw, and hand movements that set off seven superpowers.",
+  "status": "partial",
+  "status_note": "Tested with simulated phones and a simulated webcam feed in Chrome, and the phone page in iOS Safari 26.5 in the simulator. Body mirroring and the space were tested on recorded video of people, not a live webcam. Four of the seven powers have only been tested with made-up hand readings. Not yet tried with a real iPhone's motion sensors, a real Android phone or live AirPods.",
+  "checked": "2026-12-14",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "start", "label": "Start Tether", "kind": "service", "cmd": "./start.sh", "url": "http://localhost:8770"},
+    {"id": "install", "label": "Reinstall (about 90 MB)", "kind": "task", "cmd": "./setup.sh", "description": "Libraries, on-device vision models and the AirPods helper.", "timeout": 600}
+  ]
+}

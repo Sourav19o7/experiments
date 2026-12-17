@@ -37,6 +37,11 @@
 !/higgsfield-skills/cli/package*.json
 !/skill-distill/student/confine.sh
 !/skill-distill/student/sandbox.sb
+!/tether/package*.json
+!/tether/public/*
+!/tether/tools/*.mjs
+!/tether/airpods/main.swift
+!/tether/airpods/Info.plist
 
 # Never tracked
 dashboard/state/
@@ -82,8 +87,10 @@ home/
 /supoclip/supoclip/
 /trader-skill/trader-skill/
 /tradingagents/TradingAgents/
+/universal-connector/universal-connector/
 /userinterface-wiki/userinterface-wiki/
 /whisper/whisper/
 /youtube-agent-skill/youtube-agent-skill/
 /yt-dlp/yt-dlp/
 /skill-distill/samples/reference-workspace/
+!/instagram-agent-skill/samples/*

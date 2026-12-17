@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --ink: #f3ead9;
+  --quiet: rgb(243 234 217 / .62);
+  --line: rgb(243 234 217 / .16);
+  --panel: rgb(16 15 13 / .82);
+  font: 400 15px/1.45 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--ink); overflow: hidden; }
+body { -webkit-user-select: none; user-select: none; }
+canvas#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+p, h1, ul { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+button {
+  font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer;
+}
+button:hover { border-color: var(--quiet); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }
+button[aria-pressed="true"] { background: var(--ink); color: #14120f; border-color: var(--ink); }
+
+.mac .join {
+  position: fixed; left: 28px; bottom: 28px; width: 248px; padding: 18px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+}
+.mac .join h1 { font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+.mac .join img { display: block; width: 100%; aspect-ratio: 1; background: #fff; padding: 10px; border-radius: 10px; }
+.mac .join p { margin-top: 12px; font-size: 13px; color: var(--quiet); }
+.mac .controls { position: fixed; right: 28px; bottom: 28px; display: flex; gap: 8px; }
+.mac .controls button { background-color: var(--panel); }
+.mac .controls button[aria-pressed="true"] { background-color: var(--ink); }
+.mac .devices { position: fixed; top: 24px; left: 28px; list-style: none; display: grid; gap: 8px; }
+.mac .devices li { display: flex; align-items: baseline; gap: 10px; }
+.mac .devices i { width: 9px; height: 9px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 12px var(--tint); }
+.mac .devices span { color: var(--quiet); font-size: 13px; font-variant-numeric: tabular-nums; }
+.mac .notice {
+  position: fixed; right: 28px; bottom: 82px; max-width: 340px; padding: 12px 16px; font-size: 13px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+}
+.mac .sees { position: fixed; top: 24px; right: 28px; width: 160px; height: 90px; border: 1px solid var(--line); border-radius: 10px; }
+.mac .powers { position: fixed; left: 28px; bottom: 28px; list-style: none; display: grid; gap: 11px; pointer-events: none; text-shadow: 0 0 10px #000, 0 0 3px #000; }
+.mac .powers li { padding-left: 13px; border-left: 3px solid color-mix(in srgb, var(--tint) 45%, transparent); line-height: 1.3; transition: transform .18s, border-color .18s; transform-origin: left; }
+.mac .powers b { display: block; font-size: 16px; font-weight: 600; }
+.mac .powers span { font-size: 14px; color: var(--quiet); }
+.mac .powers li.on { border-color: var(--tint); transform: scale(1.12); }
+.mac .powers li.on b { color: var(--tint); }
+.mac .power {
+  position: fixed; top: 5vh; left: 0; right: 0; text-align: center; pointer-events: none;
+  font-size: clamp(30px, 4.4vw, 64px); font-weight: 700; letter-spacing: -.02em; line-height: 1;
+  color: color-mix(in srgb, var(--tint) 35%, white); text-shadow: 0 0 34px var(--tint); opacity: 0; transition: opacity .35s;
+}
+.mac .power.on { opacity: 1; transition-duration: .08s; }
+.mac.quiet { cursor: none; }
+.mac .controls, .mac .join, .mac .devices, .mac .sees { transition: opacity .5s; }
+.mac.quiet .controls, .mac.quiet .join, .mac.quiet .devices, .mac.quiet .sees { opacity: 0; }
+
+.phone .welcome {
+  position: fixed; inset: auto 0 0; padding: 24px 28px calc(36px + env(safe-area-inset-bottom)); text-align: center;
+}
+.phone .welcome p { color: var(--quiet); margin-bottom: 18px; text-wrap: balance; }
+.phone .welcome button { width: 100%; max-width: 340px; padding: 15px; font-size: 17px; font-weight: 600; background: var(--ink); color: #14120f; }
+.phone .hint {
+  position: fixed; inset: auto 24px calc(28px + env(safe-area-inset-bottom)); text-align: center; color: var(--quiet);
+  font-size: 14px; pointer-events: none; transition: opacity .8s; text-wrap: balance;
+}
+.phone .hint.gone { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -11,6 +11,14 @@
   "check": "./check.sh",
   "actions": [
     {
+      "id": "kavacham-ab",
+      "label": "Kavacham: soulmate + Gita verse test (new buyers + subscribers)",
+      "kind": "task",
+      "cmd": "./kavacham-results.sh",
+      "description": "200 Claude buyer agents: 100 new users deciding to subscribe, 100 subscribers deciding to renew; 4 versions each.",
+      "timeout": 30
+    },
+    {
       "id": "panel",
       "label": "Run a buyer panel (local model)",
       "kind": "task",

@@ -1,0 +1,20 @@
+{
+  "title": "Universal Connector (WhatsApp MCP)",
+  "repo": "abdus/universal-connector",
+  "clone": "universal-connector",
+  "category": "mcp",
+  "summary": "Lets an agent read and search your own WhatsApp chats through a local MCP server, and send messages if you allow it.",
+  "status": "partial",
+  "status_note": "The checksum-verified v2026.12.09-1401 binary starts, serves its tools over MCP and reports not linked. Linking an account, reading chats, sending and calls are untested: linking needs your phone. It is an unofficial WhatsApp client, so it may break WhatsApp's terms and could get the account restricted. WhatsApp is the only app it supports today.",
+  "checked": "2026-12-14",
+  "keys": [],
+  "check": "./check.sh",
+  "actions": [
+    {"id": "smoke", "label": "Test the MCP server (no account)", "kind": "task", "cmd": "./smoke.sh", "description": "Starts it unlinked in a temporary folder, lists the tools with and without read-only mode, then stops it.", "timeout": 120},
+    {"id": "login", "label": "Link WhatsApp (scan QR)", "kind": "terminal", "cmd": "./uc.sh login"},
+    {"id": "claude", "label": "Open Claude with WhatsApp (read-only)", "kind": "terminal", "cmd": "./claude.sh"},
+    {"id": "status", "label": "Show link and history status", "kind": "task", "cmd": "./uc.sh status", "description": "Says whether the daemon is running and how much is stored.", "timeout": 30},
+    {"id": "stop", "label": "Stop the background daemon", "kind": "task", "cmd": "./uc.sh stop", "description": "The daemon otherwise keeps running after Claude closes.", "timeout": 30},
+    {"id": "install", "label": "Reinstall binary (19 MB download)", "kind": "task", "cmd": "./install.sh", "description": "Downloads the pinned release and verifies its SHA-256.", "timeout": 180}
+  ]
+}

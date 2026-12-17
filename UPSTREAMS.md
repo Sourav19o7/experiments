@@ -25,10 +25,12 @@ Code is not stored here. Clone each into its path to restore it.
 | `heygem/Duix-Avatar` | https://github.com/duixcom/Duix-Avatar.git | `1328feb` |
 | `higgsfield-skills/skills` | https://github.com/higgsfield-ai/skills.git | `2700040` |
 | `hyperframes/hyperframes` | https://github.com/heygen-com/hyperframes.git | `3b2acdb` |
+| `instagram-agent-skill/instagram-agent-skill` | https://github.com/Jakeschincariol/instagram-agent-skill | `d03c56b` |
 | `multicad-mcp/multiCAD-mcp` | https://github.com/AnCode666/multiCAD-mcp.git | `d724ee4` |
 | `napkin/napkin` | https://github.com/blader/napkin | `27fa60a` |
 | `omnivoice/OmniVoice` | https://github.com/k2-fsa/OmniVoice.git | `4d5ed0f` |
 | `open-generative-ai/Open-Generative-AI` | https://github.com/Anil-matcha/Open-Generative-AI.git | `66f3843` |
+| `playwright-skill/playwright-skill` | https://github.com/lackeyjb/playwright-skill | `dd47a6a` |
 | `ponytail/ponytail` | https://github.com/DietrichGebert/ponytail | `ebd8654` |
 | `public-apis/public-apis` | https://github.com/public-apis/public-apis.git | `8651fc2` |
 | `remotion/remotion` | https://github.com/remotion-dev/remotion.git | `56c9166` |
@@ -39,6 +41,7 @@ Code is not stored here. Clone each into its path to restore it.
 | `supoclip/supoclip` | https://github.com/FujiwaraChoki/supoclip.git | `79f0670` |
 | `trader-skill/trader-skill` | https://github.com/Jakeschincariol/trader-skill.git | `5189e79` |
 | `tradingagents/TradingAgents` | https://github.com/TauricResearch/TradingAgents.git | `647ae8b` |
+| `universal-connector/universal-connector` | https://github.com/abdus/universal-connector | `9bb9db9` |
 | `userinterface-wiki/userinterface-wiki` | https://github.com/raphaelsalaja/userinterface-wiki | `256a954` |
 | `whisper/whisper` | https://github.com/openai/whisper.git | `8609812` |
 | `youtube-agent-skill/youtube-agent-skill` | https://github.com/Jakeschincariol/youtube-agent-skill.git | `a2feb21` |

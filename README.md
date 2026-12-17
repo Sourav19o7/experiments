@@ -36,6 +36,8 @@ experiments/
 | `tradingagents/` | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | Multi-agent LLM trading research framework | price questions work on Ollama; fundamentals need a Tauric key |
 | `trader-skill/` | [Jakeschincariol/trader-skill](https://github.com/Jakeschincariol/trader-skill) | 11 Claude skills for investing | works: tests and offline demo |
 | `day-trader-skill/` | [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) | 11 Claude skills for day trading | works: tests and offline replay |
+| `instagram-agent-skill/` | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 13 Claude skills for running an Instagram account | works: five tools run on samples |
+| `playwright-skill/` | [lackeyjb/playwright-skill](https://github.com/lackeyjb/playwright-skill) | Claude skill that writes and runs Playwright browser automation | unit tests pass; browser not downloaded yet |
 | `youtube-agent-skill/` | [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) | 11 Claude skills for running a YouTube channel | works: tools run on samples |
 | `skill-distill/` | [sybil-solutions/skill-distill](https://github.com/sybil-solutions/skill-distill) | Turns a Claude Code or Codex session into a skill for open-weight models | works: trial on local model |
 | `craft-anything/` | [storytold/craft-anything](https://github.com/storytold/craft-anything) | Studies a site, app or game and has an agent build a clean-room version | inspect works; build step untested |
@@ -66,6 +68,8 @@ experiments/
 | `find-skills/` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Searches for and installs agent skills | works: search only |
 | `userinterface-wiki/` | [raphaelsalaja/userinterface-wiki](https://github.com/raphaelsalaja/userinterface-wiki) | UI and animation principles credited in the UX reel | partial: search and text preview |
 | `generative-media-skills/` | [SamurAIGPT/Generative-Media-Skills](https://github.com/SamurAIGPT/Generative-Media-Skills) | Image and video generation skills | partial: generation needs a paid key |
+| `universal-connector/` | [abdus/universal-connector](https://github.com/abdus/universal-connector) | Local MCP server that gives agents your WhatsApp | partial: server and tools run; linking an account untested |
+| `tether/` | ours, no upstream | Particle orb on the Mac joined to phones and AirPods by threads of particles, or a human figure that mirrors your body in a space landscape, with superpowers set off by hand movements | works in simulation; real phone, AirPods and live body mirroring untested |
 
 Source of the first two: an Instagram reel listing free GitHub alternatives to paid AI tools. Its third repo, [cjpais/Handy](https://github.com/cjpais/Handy) (offline speech-to-text app), is not cloned yet.
 
